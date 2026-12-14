@@ -1,0 +1,809 @@
+CMD: ./run_vortex.sh 4 16 8 2 32 1 16 simx /home/nikita/coursework/vortex3 /home/nikita/coursework/spla /home/nikita/coursework/email-Enron/email-Enron.mtx
+VORTEX_WGS: 64
+RETURN CODE: 0
+
+---STDOUT---
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/email-Enron/email-Enron.mtx"
+ Matrix size 36692 rows, 36692 cols
+ Data: 183831 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.011681 sec 183888 lines speed 1.57425e+07 lines/sec
+ Sorted in 0.079749 sec 367662 lines
+ Reduced in 0.006168 sec 367662 lines
+ Calc stats in 0.002234 sec
+ Loaded in 0.099833 sec, 367662 edges total
+ deg: min 1, max 1383, avg 10.0202, sd 36.1005
+ distribution:
+  [    1 -     2):     31% ******************************
+  [    2 -     3):     10% **********
+  [    3 -     4):     14% **************
+  [    4 -     5):    9.2% *********
+  [    5 -     6):      6% ******
+  [    6 -     7):    5.4% *****
+  [    7 -     8):      3% ***
+  [    8 -     9):    2.2% **
+  [    9 -    10):    1.8% *
+  [   10 -    11):    1.6% *
+  [   11 -    12):    1.2% *
+  [   12 -    13):    1.1% *
+  [   13 -    27):    6.5% ******
+  [   27 -  1384):      7% ******
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:128
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:128
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:128
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:128
+[library.cpp:166] Ok: force no acc: 0
+start pr alpha=0.85 eps 1e-06
+[cl_program_builder.cpp:117] Ok: build program 'fill' in 0.404502 sec (full name 'fillTYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'fill'
+[cl_program_builder.cpp:117] Ok: build program 'mxv' in 0.886521 sec (full name 'mxvWARP_SIZE8BLOCK_SIZE8BLOCK_COUNT1TYPEfloatOP_BINARY1MULT_FLOATOP_BINARY2PLUS_FLOATOP_SELECTALWAYS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'mxv'
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=56 target=57 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000e40
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:117] Ok: build program 'vector_eadd' in 0.228867 sec (full name 'vector_eaddTYPEfloatOP_BINARYPLUS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_eadd'
+[cl_program_builder.cpp:117] Ok: build program 'vector_eadd' in 1.05416 sec (full name 'vector_eaddTYPEfloatOP_BINARYMINUS_POW2_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_eadd'
+[cl_program_builder.cpp:117] Ok: build program 'reduce_wide' in 1.03211 sec (full name 'reduce_wideWARP_SIZE8BLOCK_SIZE128TYPEfloatOP_BINARYPLUS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_wide'
+ - iter 0 error 0.0398848 18175.6 ms
+  - cl/vector_eadd_dn2dn 1054.31 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 15171 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13875.7 (queue: 13875.6 exec: 13813.1) ms
+  - opencl/vector_reduce_dense 1721.01 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=189 target=190 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000002f80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 1 error 0.0300332 16372.1 ms
+  - cl/vector_eadd_dn2dn 0.010732 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13769 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13769 (queue: 13768.9 exec: 13768.9) ms
+  - opencl/vector_reduce_dense 2602.88 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=315 target=316 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000004f00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 2 error 0.0200267 16189.2 ms
+  - cl/vector_eadd_dn2dn 0.009943 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13609.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13609.7 (queue: 13609.6 exec: 13609.6) ms
+  - opencl/vector_reduce_dense 2579.26 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=441 target=442 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000006e80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 3 error 0.016184 16245.9 ms
+  - cl/vector_eadd_dn2dn 0.009632 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13636.5 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13636.4 (queue: 13636.3 exec: 13636.2) ms
+  - opencl/vector_reduce_dense 2609.18 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=567 target=568 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000008e00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 4 error 0.0122321 16185.7 ms
+  - cl/vector_eadd_dn2dn 0.010577 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13591.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13591.6 (queue: 13591.6 exec: 13591.5) ms
+  - opencl/vector_reduce_dense 2593.79 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=693 target=694 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000ad80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 5 error 0.0100424 16472.9 ms
+  - cl/vector_eadd_dn2dn 0.010771 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13863.2 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13863.1 (queue: 13863.1 exec: 13863) ms
+  - opencl/vector_reduce_dense 2609.52 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=819 target=820 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000cd00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 6 error 0.00774505 16849.3 ms
+  - cl/vector_eadd_dn2dn 0.009642 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14079.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14079.7 (queue: 14079.6 exec: 14079.6) ms
+  - opencl/vector_reduce_dense 2769.4 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=945 target=946 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000ec80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 7 error 0.00637289 16361.4 ms
+  - cl/vector_eadd_dn2dn 0.010471 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13734.9 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13734.9 (queue: 13734.8 exec: 13734.8) ms
+  - opencl/vector_reduce_dense 2626.31 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1071 target=1072 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000010c00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 8 error 0.00493639 16488.9 ms
+  - cl/vector_eadd_dn2dn 0.010765 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13845.2 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13845.1 (queue: 13845.1 exec: 13845.1) ms
+  - opencl/vector_reduce_dense 2643.52 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1197 target=1198 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000012b80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 9 error 0.00406439 16224.4 ms
+  - cl/vector_eadd_dn2dn 0.011046 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13632.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13632.7 (queue: 13632.7 exec: 13632.7) ms
+  - opencl/vector_reduce_dense 2591.39 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1323 target=1324 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000014b00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 10 error 0.00315136 16241.9 ms
+  - cl/vector_eadd_dn2dn 0.009464 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13626.3 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13626.2 (queue: 13626.1 exec: 13626) ms
+  - opencl/vector_reduce_dense 2615.41 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1449 target=1450 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000016a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 11 error 0.0025965 16483.7 ms
+  - cl/vector_eadd_dn2dn 0.014612 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13868.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13868.7 (queue: 13868.7 exec: 13868.6) ms
+  - opencl/vector_reduce_dense 2614.77 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1575 target=1576 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000018a00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 12 error 0.00201315 16186.7 ms
+  - cl/vector_eadd_dn2dn 0.00922 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13586.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13586.8 (queue: 13586.7 exec: 13586.7) ms
+  - opencl/vector_reduce_dense 2599.67 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1701 target=1702 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000001a980
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 13 error 0.00166037 16442.8 ms
+  - cl/vector_eadd_dn2dn 0.011403 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13820.2 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13820.1 (queue: 13820.1 exec: 13820.1) ms
+  - opencl/vector_reduce_dense 2622.39 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1827 target=1828 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000001c900
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 14 error 0.00128672 16180.1 ms
+  - cl/vector_eadd_dn2dn 0.009903 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13582.1 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13582.1 (queue: 13581.9 exec: 13581.9) ms
+  - opencl/vector_reduce_dense 2597.83 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1953 target=1954 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000001e880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 15 error 0.00106262 16395.2 ms
+  - cl/vector_eadd_dn2dn 0.008905 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13780.9 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13780.9 (queue: 13780.8 exec: 13780.7) ms
+  - opencl/vector_reduce_dense 2614.11 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2079 target=2080 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000020800
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 16 error 0.000822875 16137.6 ms
+  - cl/vector_eadd_dn2dn 0.009385 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13539.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13539.8 (queue: 13539.6 exec: 13539.6) ms
+  - opencl/vector_reduce_dense 2597.64 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2205 target=2206 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000022780
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 17 error 0.000680648 16168 ms
+  - cl/vector_eadd_dn2dn 0.00851 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13585.2 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13585.1 (queue: 13585.1 exec: 13585) ms
+  - opencl/vector_reduce_dense 2582.62 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2331 target=2332 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000024700
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 18 error 0.000526593 16353.9 ms
+  - cl/vector_eadd_dn2dn 0.008603 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13756.3 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13756.3 (queue: 13756.3 exec: 13756.3) ms
+  - opencl/vector_reduce_dense 2597.37 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2457 target=2458 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000026680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 19 error 0.000436346 16193.1 ms
+  - cl/vector_eadd_dn2dn 0.009942 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13583.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13583.7 (queue: 13583.6 exec: 13583.6) ms
+  - opencl/vector_reduce_dense 2609.12 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2583 target=2584 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000028600
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 20 error 0.000337227 16170.4 ms
+  - cl/vector_eadd_dn2dn 0.011042 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13567.4 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13567.3 (queue: 13567.3 exec: 13567.2) ms
+  - opencl/vector_reduce_dense 2602.77 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2709 target=2710 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000002a580
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 21 error 0.000280021 16088.5 ms
+  - cl/vector_eadd_dn2dn 0.00954 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13501.1 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13501 (queue: 13500.9 exec: 13500.9) ms
+  - opencl/vector_reduce_dense 2587.11 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2835 target=2836 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000002c500
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 22 error 0.000216187 16334 ms
+  - cl/vector_eadd_dn2dn 0.009812 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13749.6 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13749.5 (queue: 13749.5 exec: 13749.5) ms
+  - opencl/vector_reduce_dense 2584.29 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=2961 target=2962 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000002e480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 23 error 0.000179969 16154.4 ms
+  - cl/vector_eadd_dn2dn 0.009263 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13527.9 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13527.8 (queue: 13527.8 exec: 13527.7) ms
+  - opencl/vector_reduce_dense 2626.29 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3087 target=3088 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000030400
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 24 error 0.000138804 16090.6 ms
+  - cl/vector_eadd_dn2dn 0.009216 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13506.5 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13506.4 (queue: 13506.4 exec: 13506.3) ms
+  - opencl/vector_reduce_dense 2583.96 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3213 target=3214 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000032380
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 25 error 0.000115843 16106.8 ms
+  - cl/vector_eadd_dn2dn 0.008593 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13531.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13531.6 (queue: 13531.5 exec: 13531.5) ms
+  - opencl/vector_reduce_dense 2574.95 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3339 target=3340 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000034300
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 26 error 8.92739e-05 16365.3 ms
+  - cl/vector_eadd_dn2dn 0.009839 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13789.3 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13789.2 (queue: 13789.2 exec: 13789.1) ms
+  - opencl/vector_reduce_dense 2575.77 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3465 target=3466 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000036280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 27 error 7.46791e-05 16093.7 ms
+  - cl/vector_eadd_dn2dn 0.009252 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13511 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13510.9 (queue: 13510.9 exec: 13510.9) ms
+  - opencl/vector_reduce_dense 2582.53 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3591 target=3592 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000038200
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 28 error 5.75201e-05 16438.5 ms
+  - cl/vector_eadd_dn2dn 0.009119 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13795.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13795.6 (queue: 13795.6 exec: 13795.5) ms
+  - opencl/vector_reduce_dense 2642.67 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3717 target=3718 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000003a180
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 29 error 4.82539e-05 16066 ms
+  - cl/vector_eadd_dn2dn 0.010125 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13489.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13489.7 (queue: 13489.6 exec: 13489.6) ms
+  - opencl/vector_reduce_dense 2575.97 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3843 target=3844 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000003c100
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 30 error 3.71064e-05 16139.6 ms
+  - cl/vector_eadd_dn2dn 0.009595 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13553.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13553.6 (queue: 13553.6 exec: 13553.6) ms
+  - opencl/vector_reduce_dense 2585.71 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=3969 target=3970 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000003e080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 31 error 3.12629e-05 16146.1 ms
+  - cl/vector_eadd_dn2dn 0.011547 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13550.2 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13550.1 (queue: 13550.1 exec: 13550.1) ms
+  - opencl/vector_reduce_dense 2595.77 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4095 target=4096 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000040000
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 32 error 2.4055e-05 16136.6 ms
+  - cl/vector_eadd_dn2dn 0.008947 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13569.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13569.6 (queue: 13569.6 exec: 13569.5) ms
+  - opencl/vector_reduce_dense 2566.75 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4221 target=4222 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000041f80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 33 error 2.0295e-05 16136.2 ms
+  - cl/vector_eadd_dn2dn 0.008753 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13528 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13528 (queue: 13527.8 exec: 13527.8) ms
+  - opencl/vector_reduce_dense 2607.97 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4347 target=4348 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000043f00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 34 error 1.56174e-05 16312.9 ms
+  - cl/vector_eadd_dn2dn 0.009363 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13738.1 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13738 (queue: 13737.9 exec: 13737.9) ms
+  - opencl/vector_reduce_dense 2574.62 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4473 target=4474 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000045e80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 35 error 1.32268e-05 16033.9 ms
+  - cl/vector_eadd_dn2dn 0.009398 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13457.1 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13457 (queue: 13457 exec: 13457) ms
+  - opencl/vector_reduce_dense 2576.64 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4599 target=4600 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000047e00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 36 error 1.01922e-05 16048.3 ms
+  - cl/vector_eadd_dn2dn 0.008506 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13478.9 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13478.8 (queue: 13478.7 exec: 13478.7) ms
+  - opencl/vector_reduce_dense 2569.24 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4725 target=4726 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000049d80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 37 error 8.68691e-06 16294.5 ms
+  - cl/vector_eadd_dn2dn 0.009056 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13698.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13698.7 (queue: 13698.7 exec: 13698.7) ms
+  - opencl/vector_reduce_dense 2595.59 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4851 target=4852 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000004bd00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 38 error 6.70418e-06 16041.3 ms
+  - cl/vector_eadd_dn2dn 0.010481 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13480.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13480.7 (queue: 13480.6 exec: 13480.6) ms
+  - opencl/vector_reduce_dense 2560.32 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4977 target=4978 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000004dc80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 39 error 5.73205e-06 16076.8 ms
+  - cl/vector_eadd_dn2dn 0.010587 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13500.3 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13500.2 (queue: 13500.2 exec: 13500.2) ms
+  - opencl/vector_reduce_dense 2576.34 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5103 target=5104 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000004fc00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 40 error 4.4034e-06 16325.2 ms
+  - cl/vector_eadd_dn2dn 0.009234 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13703.7 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13703.6 (queue: 13703.6 exec: 13703.6) ms
+  - opencl/vector_reduce_dense 2621.4 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5229 target=5230 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000051b80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 41 error 3.75423e-06 16714.8 ms
+  - cl/vector_eadd_dn2dn 0.007151 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14024 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14023.9 (queue: 14023.9 exec: 14023.9) ms
+  - opencl/vector_reduce_dense 2690.62 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5355 target=5356 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000053b00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 42 error 2.9083e-06 17190.7 ms
+  - cl/vector_eadd_dn2dn 0.007669 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14521 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14520.9 (queue: 14520.9 exec: 14520.9) ms
+  - opencl/vector_reduce_dense 2669.42 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5481 target=5482 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000055a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 43 error 2.49791e-06 17277.9 ms
+  - cl/vector_eadd_dn2dn 0.008359 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14561.8 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14561.7 (queue: 14561.8 exec: 14561.7) ms
+  - opencl/vector_reduce_dense 2715.91 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5607 target=5608 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000057a00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 44 error 1.92228e-06 16591.3 ms
+  - cl/vector_eadd_dn2dn 0.010527 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14017.4 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14017.3 (queue: 14017.3 exec: 14017.3) ms
+  - opencl/vector_reduce_dense 2573.71 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5733 target=5734 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000059980
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 45 error 1.66779e-06 16979.7 ms
+  - cl/vector_eadd_dn2dn 0.008489 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14302.5 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14302.4 (queue: 14302.4 exec: 14302.4) ms
+  - opencl/vector_reduce_dense 2677.03 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5859 target=5860 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000005b900
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 46 error 1.30498e-06 17328.2 ms
+  - cl/vector_eadd_dn2dn 0.009483 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14593.4 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14593.4 (queue: 14593.3 exec: 14593.3) ms
+  - opencl/vector_reduce_dense 2734.61 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5985 target=5986 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000005d880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 47 error 1.13115e-06 17284.6 ms
+  - cl/vector_eadd_dn2dn 0.00797 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 14613.1 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 14613 (queue: 14612.9 exec: 14612.9) ms
+  - opencl/vector_reduce_dense 2671.35 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=6111 target=6112 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005f2d7532f5c0 HEAD_ADDR=0x00005f2d7533f640 CMPL_ADDR=0x00005f2d7533f700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000005f800
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 48 error 8.80914e-07 16237.8 ms
+  - cl/vector_eadd_dn2dn 0.009354 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 13595.6 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 13595.6 (queue: 13596 exec: 13596) ms
+  - opencl/vector_reduce_dense 2641.99 (queue: 0 exec: 0) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 804058
+cpu(ms): 
+gpu(ms): 803554, 
+ref(ms): 249.239, 
+PERF: core0: scheduler: idle=36%, occupancy=14.9 (93%), simt_util=5.6 (70%)
+PERF: core0: stalls: fetch=0%, ibuf=0%, scrb=91%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core0: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=7%
+PERF: core0: branches: total=4591516, divergent=1082863 (rate=24%)
+PERF: core0: memory: ifetch_lat=7.03, load_lat=21.88, loads=35784182, stores=11608460
+PERF: core0: instrs=30503766, cycles=45943023, IPC=0.664
+PERF: core1: scheduler: idle=38%, occupancy=14.9 (93%), simt_util=5.5 (69%)
+PERF: core1: stalls: fetch=0%, ibuf=0%, scrb=91%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core1: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=7%
+PERF: core1: branches: total=4520926, divergent=1076748 (rate=24%)
+PERF: core1: memory: ifetch_lat=7.02, load_lat=22.70, loads=34978882, stores=11444710
+PERF: core1: instrs=29889656, cycles=45414198, IPC=0.658
+PERF: core2: scheduler: idle=38%, occupancy=15.0 (94%), simt_util=5.6 (69%)
+PERF: core2: stalls: fetch=0%, ibuf=0%, scrb=92%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core2: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=8%
+PERF: core2: branches: total=4527634, divergent=1076167 (rate=24%)
+PERF: core2: memory: ifetch_lat=7.02, load_lat=22.20, loads=35211532, stores=11429818
+PERF: core2: instrs=30020796, cycles=45004929, IPC=0.667
+PERF: core3: scheduler: idle=37%, occupancy=15.0 (94%), simt_util=5.6 (69%)
+PERF: core3: stalls: fetch=0%, ibuf=0%, scrb=91%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core3: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=7%
+PERF: core3: branches: total=4535713, divergent=1077361 (rate=24%)
+PERF: core3: memory: ifetch_lat=7.02, load_lat=22.34, loads=35279026, stores=11467653
+PERF: core3: instrs=30067406, cycles=45419329, IPC=0.662
+PERF: core4: scheduler: idle=37%, occupancy=15.0 (94%), simt_util=5.6 (70%)
+PERF: core4: stalls: fetch=0%, ibuf=0%, scrb=92%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core4: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=8%
+PERF: core4: branches: total=4549598, divergent=1076301 (rate=24%)
+PERF: core4: memory: ifetch_lat=7.02, load_lat=21.72, loads=35678877, stores=11446682
+PERF: core4: instrs=30323728, cycles=45200203, IPC=0.671
+PERF: core5: scheduler: idle=37%, occupancy=15.0 (94%), simt_util=5.5 (69%)
+PERF: core5: stalls: fetch=0%, ibuf=0%, scrb=92%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core5: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=7%
+PERF: core5: branches: total=4530678, divergent=1076686 (rate=24%)
+PERF: core5: memory: ifetch_lat=7.02, load_lat=22.66, loads=35188949, stores=11453409
+PERF: core5: instrs=30028827, cycles=45321277, IPC=0.663
+PERF: core6: scheduler: idle=38%, occupancy=15.0 (94%), simt_util=5.5 (69%)
+PERF: core6: stalls: fetch=0%, ibuf=0%, scrb=91%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core6: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=7%
+PERF: core6: branches: total=4525973, divergent=1077456 (rate=24%)
+PERF: core6: memory: ifetch_lat=7.02, load_lat=22.00, loads=35088397, stores=11442311
+PERF: core6: instrs=29958617, cycles=44996137, IPC=0.666
+PERF: core7: scheduler: idle=37%, occupancy=14.9 (93%), simt_util=5.6 (70%)
+PERF: core7: stalls: fetch=0%, ibuf=0%, scrb=91%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core7: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=8%
+PERF: core7: branches: total=4527121, divergent=1070814 (rate=24%)
+PERF: core7: memory: ifetch_lat=7.02, load_lat=22.49, loads=35472747, stores=11403933
+PERF: core7: instrs=30169559, cycles=45808098, IPC=0.659
+PERF: scheduler: idle=37%, occupancy=15.0 (94%), simt_util=5.6 (69%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=91%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=44%, lsu=29%, sfu=20%, fpu=8%
+PERF: branches: total=36309159, divergent=8614396 (rate=24%)
+PERF: memory: ifetch_lat=7.02, load_lat=22.25, loads=282682592, stores=91696976
+PERF: instrs=240962355, cycles=45943023, IPC=5.245
+
+
+---STDERR---
+
+
+---EXECUTION TIME---
+0h 13m
