@@ -72,7 +72,7 @@ def main() -> None:
         runtime_destdir = os.path.join(build_dir, 'sw', 'runtime')
         model_name = 'librtlsim.so' if backend == 'rtlsim' else 'libsimx.so'
         model_target = os.path.join(runtime_destdir, model_name)
-        steps = [f'make -C "{stub_make}" DESTDIR="{runtime_destdir}" -s -j{MAKE_JOBS}', f'make -C "{sim_make}" DESTDIR="{runtime_destdir}" "{model_target}" PERF=1 -s -j{MAKE_JOBS}', f'make -C "{runtime_make}" DESTDIR="{runtime_destdir}" -s -j{MAKE_JOBS}', f'make -C "{kernel_make}" -s -j{MAKE_JOBS}']
+        steps = [f'make -C "{stub_make}" DESTDIR="{runtime_destdir}" -s -j{MAKE_JOBS}', f'make -C "{sim_make}" DESTDIR="{runtime_destdir}" "{model_target}" PERF=1 -s -j{MAKE_JOBS}', f'make -C "{runtime_make}" DESTDIR="{runtime_destdir}" PERF=1 -s -j{MAKE_JOBS}', f'make -C "{kernel_make}" -s -j{MAKE_JOBS}']
         for cmd in steps:
             run(cmd)
     finally:
