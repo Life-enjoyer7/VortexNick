@@ -1,0 +1,361 @@
+CMD: ./run_vortex.sh 4 16 8 2 32 4 16 simx /home/nikita/coursework/vortex3 /home/nikita/coursework/spla /home/nikita/coursework/email-Enron/email-Enron.mtx 4 yes sssp 0
+VORTEX_NUM_THREADS(wave): 4
+VORTEX_WGS: 4
+REBUILD: yes
+ALGO: sssp
+
+---STDOUT+STDERR (live)---
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/email-Enron/email-Enron.mtx"
+ Matrix size 36692 rows, 36692 cols
+ Data: 183831 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.011424 sec 183888 lines speed 1.60966e+07 lines/sec
+ Sorted in 0.102836 sec 367662 lines
+ Reduced in 0.007409 sec 367662 lines
+ Calc stats in 0.002829 sec
+ Loaded in 0.124501 sec, 367662 edges total
+ deg: min 1, max 1383, avg 10.0202, sd 36.1005
+ distribution:
+  [    1 -     2):     31% ******************************
+  [    2 -     3):     10% **********
+  [    3 -     4):     14% **************
+  [    4 -     5):    9.2% *********
+  [    5 -     6):      6% ******
+  [    6 -     7):    5.4% *****
+  [    7 -     8):      3% ***
+  [    8 -     9):    2.2% **
+  [    9 -    10):    1.8% *
+  [   10 -    11):    1.6% *
+  [   11 -    12):    1.2% *
+  [   12 -    13):    1.1% *
+  [   13 -    27):    6.5% ******
+  [   27 -  1384):      7% ******
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:128
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:128
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:128
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:128
+[library.cpp:166] Ok: force no acc: 0
+start sssp from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:117] Ok: build program 'fill' in 0.522647 sec (full name 'fillTYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'fill'
+[cl_program_builder.cpp:117] Ok: build program 'vxm' in 0.441622 sec (full name 'vxmBLOCK_SIZE4TYPEfloatOP_BINARY1PLUS_FLOATOP_BINARY2MIN_FLOATOP_SELECTALWAYS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vxm'
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:117] Ok: build program 'reduce_by_key' in 0.338134 sec (full name 'reduce_by_keyTYPEfloatBLOCK_SIZE128OP_BINARYMIN_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_by_key'
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:117] Ok: build program 'vector_eadd_fdb' in 0.454923 sec (full name 'vector_eadd_fdbTYPEfloatOP_BINARYMIN_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_eadd_fdb'
+ - iter 1 feed 1 1881.63 ms
+  - cl/vector_eadd_fdb_sp2dn 479.869 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 338.307 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1401.55 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.07199 (queue: 0.036414 exec: 0.015165) ms
+  - opencl/vxm/sparse/1-count 43.5203 (queue: 43.4926 exec: 2.63231) ms
+  - opencl/vxm/sparse/2-copy_prods_count 5.13549 (queue: 5.05098 exec: 4.98724) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.301265 (queue: 0.285821 exec: 0.114454) ms
+  - opencl/vxm/sparse/4-collect 41.5888 (queue: 41.5404 exec: 5.11852) ms
+  - opencl/vxm/sparse/5-sort 0.046212 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 338.323 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 70
+[cl_program_builder.cpp:117] Ok: build program 'sort_bitonic' in 0.337978 sec (full name 'sort_bitonicTYPEfloatBLOCK_SIZE2048')
+[cl_program_cache.cpp:34] Ok: cache program 'sort_bitonic'
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=768 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 2 feed 69 508.016 ms
+  - cl/vector_eadd_fdb_sp2dn 22.105 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 35.1226 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.013133 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.009688 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 30.5826 (queue: 30.5589 exec: 26.0408) ms
+  - opencl/reduce_by_key/3-copy-count 4.40628 (queue: 4.24382 exec: 4.17592) ms
+  - opencl/vxm/sparse 485.801 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.070287 (queue: 0.044304 exec: 0.041531) ms
+  - opencl/vxm/sparse/1-count 2.57003 (queue: 2.5356 exec: 2.53196) ms
+  - opencl/vxm/sparse/2-copy_prods_count 9.00577 (queue: 8.96236 exec: 8.95912) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.173238 (queue: 0.149792 exec: 0.106991) ms
+  - opencl/vxm/sparse/4-collect 21.0629 (queue: 20.9883 exec: 20.9829) ms
+  - opencl/vxm/sparse/5-sort 338.226 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 35.1236 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1096
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:117] Ok: build program 'prefix_sum' in 0.395262 sec (full name 'prefix_sumTYPEuintBLOCK_SIZE128WARP_SIZE4LM_NUM_MEM_BANKS32OP_BINARYPLUS_UINT')
+[cl_program_cache.cpp:34] Ok: cache program 'prefix_sum'
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=13696 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 3 feed 561 2212.26 ms
+  - cl/vector_eadd_fdb_sp2dn 179.767 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 638.666 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 2032.36 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.153115 (queue: 0.138093 exec: 0.134612) ms
+  - opencl/vxm/sparse/1-count 10.5534 (queue: 10.5313 exec: 10.5305) ms
+  - opencl/vxm/sparse/2-copy_prods_count 5.05785 (queue: 4.97979 exec: 4.97311) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.151799 (queue: 0.139312 exec: 0.079884) ms
+  - opencl/vxm/sparse/4-collect 109.092 (queue: 109.049 exec: 109.046) ms
+  - opencl/vxm/sparse/5-sort 0.088226 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 638.67 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 67838
+[cl_program_builder.cpp:117] Ok: build program 'radix_sort' in 0.412295 sec (full name 'radix_sortBLOCK_SIZE4BITS_VALS16BITS_MASK15TYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'radix_sort'
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=569 target=570 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000008e80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=594 target=595 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000094c0
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=744 target=745 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000ba40
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=769 target=770 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000c080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=919 target=920 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000e600
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=944 target=945 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000000ec40
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1094 target=1095 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000111c0
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1119 target=1120 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000011800
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:83] Ok: expand to 2097152
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1105280 bytes
+[cl_alloc_linear.cpp:90] Ok: shrink to 2097152
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 4 feed 22798 741700 ms
+  - cl/vector_eadd_fdb_sp2dn 3181.12 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 12783.9 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 738518 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.126424 (queue: 0.084489 exec: 0.063436) ms
+  - opencl/vxm/sparse/1-count 107.709 (queue: 107.633 exec: 107.63) ms
+  - opencl/vxm/sparse/2-copy_prods_count 33.3791 (queue: 33.2671 exec: 33.2575) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.268896 (queue: 0.210743 exec: 0.138982) ms
+  - opencl/vxm/sparse/4-collect 3492.25 (queue: 3492.19 exec: 3492.17) ms
+  - opencl/vxm/sparse/5-sort 412.909 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 12783.9 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:117] Ok: build program 'vector_format' in 0.308388 sec (full name 'vector_formatTYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_format'
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:117] Ok: build program 'mxv' in 0.315017 sec (full name 'mxvWARP_SIZE4BLOCK_SIZE4BLOCK_COUNT1TYPEfloatOP_BINARY1PLUS_FLOATOP_BINARY2MIN_FLOATOP_SELECTALWAYS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'mxv'
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1527 target=1528 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000017e00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:117] Ok: build program 'count' in 0.409133 sec (full name 'countTYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'count'
+ - iter 5 feed 8599 22982.5 ms
+  - cl/vector_eadd_fdb_dn2dn 0.076899 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 20849 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 19301 (queue: 19300 exec: 19299.9) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=1631 target=1632 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00006031710a3fc0 HEAD_ADDR=0x00006031710b4040 CMPL_ADDR=0x00006031710a3100
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000019800
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 6 feed 1470 21188.1 ms
+  - cl/vector_eadd_fdb_dn2dn 0.14909 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 19070.6 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 19070.5 (queue: 19069.7 exec: 19069.6) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 4994
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=60544 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 7 feed 185 7885.23 ms
+  - cl/vector_eadd_fdb_sp2dn 163.99 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1075.36 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7721.12 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.108125 (queue: 0.026974 exec: 0.025786) ms
+  - opencl/vxm/sparse/1-count 219.11 (queue: 219.024 exec: 219.021) ms
+  - opencl/vxm/sparse/2-copy_prods_count 6.26734 (queue: 6.18317 exec: 6.17953) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.33286 (queue: 0.247805 exec: 0.200725) ms
+  - opencl/vxm/sparse/4-collect 418.842 (queue: 418.729 exec: 418.719) ms
+  - opencl/vxm/sparse/5-sort 0.116746 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1075.36 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 481
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=6400 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 8 feed 10 694.553 ms
+  - cl/vector_eadd_fdb_sp2dn 32.8264 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 172.034 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 661.64 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.123728 (queue: 0.057923 exec: 0.022092) ms
+  - opencl/vxm/sparse/1-count 23.799 (queue: 23.7143 exec: 23.713) ms
+  - opencl/vxm/sparse/2-copy_prods_count 5.54165 (queue: 5.46234 exec: 5.43113) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.193179 (queue: 0.136022 exec: 0.130613) ms
+  - opencl/vxm/sparse/4-collect 44.3511 (queue: 44.2698 exec: 44.2545) ms
+  - opencl/vxm/sparse/5-sort 0.089568 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 172.037 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 19
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 9 feed 2 86.724 ms
+  - cl/vector_eadd_fdb_sp2dn 11.9101 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 18.3176 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 74.7054 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.210651 (queue: 0.153082 exec: 0.110662) ms
+  - opencl/vxm/sparse/1-count 7.36879 (queue: 7.24086 exec: 7.20243) ms
+  - opencl/vxm/sparse/2-copy_prods_count 6.25387 (queue: 6.12449 exec: 6.11822) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.151711 (queue: 0.054181 exec: 0.048996) ms
+  - opencl/vxm/sparse/4-collect 13.7549 (queue: 13.6099 exec: 13.5388) ms
+  - opencl/vxm/sparse/5-sort 0.0773 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 18.3207 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 2
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 10 feed 0 59.416 ms
+  - cl/vector_eadd_fdb_sp2dn 8.57233 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 18.1407 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 50.7398 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.114215 (queue: 0.087816 exec: 0.080773) ms
+  - opencl/vxm/sparse/1-count 4.57566 (queue: 4.50007 exec: 4.49857) ms
+  - opencl/vxm/sparse/2-copy_prods_count 5.76706 (queue: 5.68961 exec: 5.68501) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.134563 (queue: 0.059931 exec: 0.018651) ms
+  - opencl/vxm/sparse/4-collect 5.88904 (queue: 5.7906 exec: 5.7867) ms
+  - opencl/vxm/sparse/5-sort 0.099013 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 18.1444 (queue: 0 exec: 0) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 799548
+cpu(ms): 
+gpu(ms): 799199, 
+ref(ms): 8.063, 
+PERF: core0: scheduler: idle=28%, occupancy=15.7 (98%), simt_util=4.4 (55%)
+PERF: core0: stalls: fetch=0%, ibuf=0%, scrb=82%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core0: inst_mix: alu=52%, lsu=27%, sfu=20%, fpu=1%
+PERF: core0: branches: total=5173802, divergent=486540 (rate=9%)
+PERF: core0: memory: ifetch_lat=7.01, load_lat=14.42, loads=19264464, stores=14498589
+PERF: core0: instrs=29000997, cycles=39891585, IPC=0.727
+PERF: core1: scheduler: idle=31%, occupancy=15.7 (98%), simt_util=4.3 (54%)
+PERF: core1: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core1: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core1: branches: total=5066603, divergent=480889 (rate=9%)
+PERF: core1: memory: ifetch_lat=7.01, load_lat=14.34, loads=18818206, stores=14232856
+PERF: core1: instrs=28134401, cycles=38478725, IPC=0.731
+PERF: core2: scheduler: idle=32%, occupancy=15.7 (98%), simt_util=4.3 (54%)
+PERF: core2: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core2: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core2: branches: total=5046626, divergent=479051 (rate=9%)
+PERF: core2: memory: ifetch_lat=7.01, load_lat=14.41, loads=18675467, stores=14136670
+PERF: core2: instrs=27938356, cycles=38145158, IPC=0.732
+PERF: core3: scheduler: idle=33%, occupancy=15.8 (99%), simt_util=4.3 (54%)
+PERF: core3: stalls: fetch=0%, ibuf=0%, scrb=82%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core3: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core3: branches: total=5016349, divergent=476033 (rate=9%)
+PERF: core3: memory: ifetch_lat=7.01, load_lat=14.48, loads=18549362, stores=14062593
+PERF: core3: instrs=27698466, cycles=37698657, IPC=0.735
+PERF: core4: scheduler: idle=33%, occupancy=15.8 (99%), simt_util=4.3 (54%)
+PERF: core4: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core4: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core4: branches: total=5019870, divergent=475661 (rate=9%)
+PERF: core4: memory: ifetch_lat=7.01, load_lat=14.40, loads=18554265, stores=14051742
+PERF: core4: instrs=27740228, cycles=37743987, IPC=0.735
+PERF: core5: scheduler: idle=33%, occupancy=15.8 (98%), simt_util=4.3 (54%)
+PERF: core5: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core5: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core5: branches: total=5019348, divergent=476914 (rate=10%)
+PERF: core5: memory: ifetch_lat=7.01, load_lat=14.38, loads=18548023, stores=14049847
+PERF: core5: instrs=27728349, cycles=37805256, IPC=0.733
+PERF: core6: scheduler: idle=33%, occupancy=15.8 (99%), simt_util=4.3 (54%)
+PERF: core6: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core6: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core6: branches: total=5014940, divergent=476628 (rate=10%)
+PERF: core6: memory: ifetch_lat=7.01, load_lat=14.33, loads=18522027, stores=14033896
+PERF: core6: instrs=27674219, cycles=37688106, IPC=0.734
+PERF: core7: scheduler: idle=33%, occupancy=15.8 (98%), simt_util=4.3 (54%)
+PERF: core7: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core7: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: core7: branches: total=5011751, divergent=475755 (rate=9%)
+PERF: core7: memory: ifetch_lat=7.01, load_lat=14.41, loads=18511984, stores=14024616
+PERF: core7: instrs=27682462, cycles=37737911, IPC=0.734
+PERF: scheduler: idle=32%, occupancy=15.8 (98%), simt_util=4.3 (54%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=81%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=52%, lsu=27%, sfu=21%, fpu=1%
+PERF: branches: total=40369289, divergent=3827471 (rate=9%)
+PERF: memory: ifetch_lat=7.01, load_lat=14.40, loads=149443798, stores=113090809
+PERF: instrs=223597478, cycles=39891585, IPC=5.605
+
+---FOOTER---
+RETURN CODE: 0
+VERDICT: rc0
+---EXECUTION TIME---
+0h 13m (803s)

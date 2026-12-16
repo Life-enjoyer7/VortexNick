@@ -1,0 +1,131 @@
+CMD: ./run_vortex.sh 4 2 8 2 32 1 16 simx /home/nikita/coursework/vortex3 /home/nikita/coursework/spla /home/nikita/coursework/email-Enron/email-Enron.mtx 4 no tc 0
+VORTEX_NUM_THREADS(wave): 4
+VORTEX_WGS: 4
+REBUILD: no
+ALGO: tc
+
+---STDOUT+STDERR (live)---
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/email-Enron/email-Enron.mtx"
+ Matrix size 36692 rows, 36692 cols
+ Data: 183831 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.014722 sec 183888 lines speed 1.24907e+07 lines/sec
+ Sorted in 0.118048 sec 367662 lines
+ Reduced in 0.010115 sec 367662 lines
+ Calc stats in 0.002986 sec
+ Loaded in 0.145874 sec, 367662 edges total
+ deg: min 1, max 1383, avg 10.0202, sd 36.1005
+ distribution:
+  [    1 -     2):     31% ******************************
+  [    2 -     3):     10% **********
+  [    3 -     4):     14% **************
+  [    4 -     5):    9.2% *********
+  [    5 -     6):      6% ******
+  [    6 -     7):    5.4% *****
+  [    7 -     8):      3% ***
+  [    8 -     9):    2.2% **
+  [    9 -    10):    1.8% *
+  [   10 -    11):    1.6% *
+  [   11 -    12):    1.2% *
+  [   12 -    13):    1.1% *
+  [   13 -    27):    6.5% ******
+  [   27 -  1384):      7% ******
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:16
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:16
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:16
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:4 mwgs:16
+[library.cpp:166] Ok: force no acc: 0
+start tc
+[cl_program_builder.cpp:117] Ok: build program 'mxmT_masked' in 0.636515 sec (full name 'mxmT_maskedWARP_SIZE4BLOCK_SIZE4BLOCK_COUNT1TYPEintOP_BINARY1MULT_INTOP_BINARY2PLUS_INTOP_SELECTGTZERO_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'mxmT_masked'
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=30 target=31 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x000063eebce96880 HEAD_ADDR=0x000063eebcea6900 CMPL_ADDR=0x000063eebcea69c0
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000007c0
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:117] Ok: build program 'reduce_wide' in 0.356987 sec (full name 'reduce_wideWARP_SIZE4BLOCK_SIZE16TYPEintOP_BINARYPLUS_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_wide'
+ - ntrins 727044 307073 ms
+  - opencl/m_reduce_csr 1267.66 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked 305805 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked/0-exec 305078 (queue: 305084 exec: 305066) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 307586
+cpu(ms): 
+gpu(ms): 307074, 
+ref(ms): 183.722, 
+PERF: core0: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: core0: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core0: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: core0: branches: total=1902383, divergent=125727 (rate=7%)
+PERF: core0: memory: ifetch_lat=7.00, load_lat=15.04, loads=2318019, stores=78309
+PERF: core0: instrs=11040477, cycles=76729635, IPC=0.144
+PERF: core1: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: core1: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core1: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: core1: branches: total=1902434, divergent=121877 (rate=6%)
+PERF: core1: memory: ifetch_lat=7.00, load_lat=15.03, loads=2314158, stores=79026
+PERF: core1: instrs=11046868, cycles=76837280, IPC=0.144
+PERF: core2: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: core2: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core2: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: core2: branches: total=1916513, divergent=128856 (rate=7%)
+PERF: core2: memory: ifetch_lat=7.00, load_lat=15.01, loads=2336748, stores=77162
+PERF: core2: instrs=11075071, cycles=77097335, IPC=0.144
+PERF: core3: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: core3: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core3: inst_mix: alu=69%, lsu=10%, sfu=20%, fpu=0%
+PERF: core3: branches: total=1911820, divergent=129722 (rate=7%)
+PERF: core3: memory: ifetch_lat=7.00, load_lat=15.02, loads=2344424, stores=77003
+PERF: core3: instrs=11076740, cycles=76811316, IPC=0.144
+PERF: core4: scheduler: idle=86%, occupancy=2.0 (99%), simt_util=2.0 (25%)
+PERF: core4: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core4: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: core4: branches: total=1903166, divergent=123548 (rate=6%)
+PERF: core4: memory: ifetch_lat=7.00, load_lat=14.95, loads=2311478, stores=77835
+PERF: core4: instrs=11024993, cycles=76822982, IPC=0.144
+PERF: core5: scheduler: idle=87%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: core5: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core5: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: core5: branches: total=1896358, divergent=116916 (rate=6%)
+PERF: core5: memory: ifetch_lat=7.00, load_lat=14.99, loads=2303686, stores=80590
+PERF: core5: instrs=11028312, cycles=76405327, IPC=0.144
+PERF: core6: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: core6: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core6: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: core6: branches: total=1899865, divergent=118896 (rate=6%)
+PERF: core6: memory: ifetch_lat=7.00, load_lat=14.96, loads=2304798, stores=79236
+PERF: core6: instrs=11047578, cycles=76669502, IPC=0.144
+PERF: core7: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.1 (26%)
+PERF: core7: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core7: inst_mix: alu=69%, lsu=10%, sfu=20%, fpu=0%
+PERF: core7: branches: total=1925911, divergent=135866 (rate=7%)
+PERF: core7: memory: ifetch_lat=7.00, load_lat=14.98, loads=2378819, stores=75418
+PERF: core7: instrs=11105807, cycles=77141198, IPC=0.144
+PERF: scheduler: idle=86%, occupancy=2.0 (100%), simt_util=2.0 (25%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=22%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=69%, lsu=10%, sfu=21%, fpu=0%
+PERF: branches: total=15258450, divergent=1001408 (rate=7%)
+PERF: memory: ifetch_lat=7.00, load_lat=15.00, loads=18612130, stores=624579
+PERF: instrs=88445846, cycles=77141198, IPC=1.147
+
+---FOOTER---
+RETURN CODE: 0
+VERDICT: rc0
+---EXECUTION TIME---
+0h 5m (308s)
