@@ -1,0 +1,88 @@
+CMD: /home/nikita/coursework/spla/build/tc --mtxpath=/home/nikita/coursework/email-Enron/email-Enron.mtx --niters=5 --run-ref=true --run-cpu=false --run-gpu=true --platform=0 --device=0
+ENV: SPLA_WAVE_SIZE=16 SPLA_WGS=16 platform=0 device=0
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/email-Enron/email-Enron.mtx"
+ Matrix size 36692 rows, 36692 cols
+ Data: 183831 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.018242 sec 183888 lines speed 1.00805e+07 lines/sec
+ Sorted in 0.117331 sec 367662 lines
+ Reduced in 0.010348 sec 367662 lines
+ Calc stats in 0.003108 sec
+ Loaded in 0.149033 sec, 367662 edges total
+ deg: min 1, max 1383, avg 10.0202, sd 36.1005
+ distribution:
+  [    1 -     2):     31% ******************************
+  [    2 -     3):     10% **********
+  [    3 -     4):     14% **************
+  [    4 -     5):    9.2% *********
+  [    5 -     6):      6% ******
+  [    6 -     7):    5.4% *****
+  [    7 -     8):      3% ***
+  [    8 -     9):    2.2% **
+  [    9 -    10):    1.8% *
+  [   10 -    11):    1.6% *
+  [   11 -    12):    1.2% *
+  [   12 -    13):    1.1% *
+  [   13 -    27):    6.5% ******
+  [   27 -  1384):      7% ******
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform NVIDIA CUDA
+[cl_accelerator.cpp:103] Ok: select OpenCL device NVIDIA GeForce RTX 4050 Laptop GPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:16 mwgs:1024
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:16 mwgs:1024
+[cl_accelerator.cpp:85] Ok: select OpenCL platform NVIDIA CUDA
+[cl_accelerator.cpp:103] Ok: select OpenCL device NVIDIA GeForce RTX 4050 Laptop GPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:16 mwgs:1024
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:16 mwgs:1024
+[library.cpp:166] Ok: force no acc: 0
+start tc
+[cl_program_builder.cpp:117] Ok: build program 'mxmT_masked' in 0.0069 sec (full name 'mxmT_maskedWARP_SIZE16BLOCK_SIZE16BLOCK_COUNT1TYPEintOP_BINARY1MULT_INTOP_BINARY2PLUS_INTOP_SELECTGTZERO_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'mxmT_masked'
+[cl_program_builder.cpp:117] Ok: build program 'reduce_wide' in 0.001429 sec (full name 'reduce_wideWARP_SIZE16BLOCK_SIZE1024TYPEintOP_BINARYPLUS_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_wide'
+ - ntrins 727044 14.093 ms
+  - opencl/m_reduce_csr 1.66006 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked 12.2584 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked/0-exec 1.19169 (queue: 1.01366 exec: 0.95744) ms
+start tc
+[cl_program_builder.cpp:78] Ok: found program 'mxmT_masked' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - ntrins 727044 1.118 ms
+  - opencl/m_reduce_csr 0.03846 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked 1.06041 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked/0-exec 0.98525 (queue: 0.972544 exec: 0.96768) ms
+start tc
+[cl_program_builder.cpp:78] Ok: found program 'mxmT_masked' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - ntrins 727044 1.091 ms
+  - opencl/m_reduce_csr 0.033978 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked 1.05131 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked/0-exec 1.00485 (queue: 0.994656 exec: 0.990208) ms
+start tc
+[cl_program_builder.cpp:78] Ok: found program 'mxmT_masked' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - ntrins 727044 1.075 ms
+  - opencl/m_reduce_csr 0.032526 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked 1.03774 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked/0-exec 0.993415 (queue: 0.983968 exec: 0.978944) ms
+start tc
+[cl_program_builder.cpp:78] Ok: found program 'mxmT_masked' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - ntrins 727044 1.072 ms
+  - opencl/m_reduce_csr 0.03105 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked 1.03736 (queue: 0 exec: 0) ms
+  - opencl/mxmT_masked/0-exec 0.995183 (queue: 0.985856 exec: 0.980992) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 743.711
+cpu(ms): 
+gpu(ms): 14.132, 1.127, 1.097, 1.08, 1.078, 
+ref(ms): 190.165, 
+RETURN CODE: 0

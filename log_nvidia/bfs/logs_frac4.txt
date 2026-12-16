@@ -1,0 +1,896 @@
+CMD: /home/nikita/coursework/spla/build/bfs --source=0 --mtxpath=/home/nikita/coursework/email-Enron/email-Enron.mtx --niters=5 --run-ref=true --run-cpu=false --run-gpu=true --platform=0 --device=0
+ENV: SPLA_WAVE_SIZE=8 SPLA_WGS=8 platform=0 device=0
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/email-Enron/email-Enron.mtx"
+ Matrix size 36692 rows, 36692 cols
+ Data: 183831 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.012278 sec 183888 lines speed 1.4977e+07 lines/sec
+ Sorted in 0.103541 sec 367662 lines
+ Reduced in 0.009374 sec 367662 lines
+ Calc stats in 0.004912 sec
+ Loaded in 0.130113 sec, 367662 edges total
+ deg: min 1, max 1383, avg 10.0202, sd 36.1005
+ distribution:
+  [    1 -     2):     31% ******************************
+  [    2 -     3):     10% **********
+  [    3 -     4):     14% **************
+  [    4 -     5):    9.2% *********
+  [    5 -     6):      6% ******
+  [    6 -     7):    5.4% *****
+  [    7 -     8):      3% ***
+  [    8 -     9):    2.2% **
+  [    9 -    10):    1.8% *
+  [   10 -    11):    1.6% *
+  [   11 -    12):    1.2% *
+  [   12 -    13):    1.1% *
+  [   13 -    27):    6.5% ******
+  [   27 -  1384):      7% ******
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform NVIDIA CUDA
+[cl_accelerator.cpp:103] Ok: select OpenCL device NVIDIA GeForce RTX 4050 Laptop GPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[cl_accelerator.cpp:85] Ok: select OpenCL platform NVIDIA CUDA
+[cl_accelerator.cpp:103] Ok: select OpenCL device NVIDIA GeForce RTX 4050 Laptop GPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[library.cpp:166] Ok: force no acc: 0
+start bfs from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:117] Ok: build program 'fill' in 0.006489 sec (full name 'fillTYPEint')
+[cl_program_cache.cpp:34] Ok: cache program 'fill'
+[cl_program_builder.cpp:117] Ok: build program 'vector_assign' in 0.001379 sec (full name 'vector_assignTYPEintOP_BINARYSECOND_INTOP_SELECTNQZERO_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_assign'
+[cl_program_builder.cpp:117] Ok: build program 'vxm' in 0.001922 sec (full name 'vxmBLOCK_SIZE8TYPEintOP_BINARY1BAND_INTOP_BINARY2BOR_INTOP_SELECTEQZERO_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'vxm'
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:117] Ok: build program 'reduce_by_key' in 0.001262 sec (full name 'reduce_by_keyTYPEintBLOCK_SIZE1024OP_BINARYBOR_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_by_key'
+ - iter 1 front 1 discovered 1 21.13 ms
+  - opencl/reduce_by_key 1.3675 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 8.9935 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 11.9494 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.058911 (queue: 0.007936 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.381993 (queue: 0.111296 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.032786 (queue: 0.019392 exec: 0.001248) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.021287 (queue: 0.007744 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.473518 (queue: 0.104384 exec: 0.004096) ms
+  - opencl/vxm/sparse/5-sort 0.009164 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1.37594 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 69
+[cl_program_builder.cpp:117] Ok: build program 'sort_bitonic' in 0.001134 sec (full name 'sort_bitonicTYPEintBLOCK_SIZE4096')
+[cl_program_cache.cpp:34] Ok: cache program 'sort_bitonic'
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 2 front 69 discovered 2 1.57 ms
+  - opencl/reduce_by_key 0.109382 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.002836 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.018586 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.030437 (queue: 0.010432 exec: 0.00512) ms
+  - opencl/reduce_by_key/3-copy-count 0.018653 (queue: 0.009216 exec: 0.000928) ms
+  - opencl/vector_assign_sparse2dense 0.032963 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1.50925 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.015549 (queue: 0.006784 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.019192 (queue: 0.011872 exec: 0.007168) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.01578 (queue: 0.00816 exec: 0.001056) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.012628 (queue: 0.006304 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.031103 (queue: 0.016704 exec: 0.012288) ms
+  - opencl/vxm/sparse/5-sort 1.24892 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.109761 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 961
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 3 front 561 discovered 71 0.297 ms
+  - opencl/reduce_by_key 0.047763 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001615 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.001654 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.021486 (queue: 0.011296 exec: 0.006144) ms
+  - opencl/reduce_by_key/3-copy-count 0.0138 (queue: 0.00624 exec: 0.001056) ms
+  - opencl/vector_assign_sparse2dense 0.019087 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.264956 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.014265 (queue: 0.0072 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.02939 (queue: 0.022016 exec: 0.017408) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.01541 (queue: 0.00768 exec: 0.001024) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.01309 (queue: 0.00608 exec: 0.000992) ms
+  - opencl/vxm/sparse/4-collect 0.066221 (queue: 0.049856 exec: 0.045056) ms
+  - opencl/vxm/sparse/5-sort 0.009166 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.04814 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 55291
+[cl_program_builder.cpp:117] Ok: build program 'radix_sort' in 0.001507 sec (full name 'radix_sortBLOCK_SIZE8BITS_VALS16BITS_MASK15TYPEint')
+[cl_program_cache.cpp:34] Ok: cache program 'radix_sort'
+[cl_program_builder.cpp:117] Ok: build program 'prefix_sum' in 0.001339 sec (full name 'prefix_sumTYPEuintBLOCK_SIZE256WARP_SIZE8LM_NUM_MEM_BANKS32OP_BINARYPLUS_UINT')
+[cl_program_cache.cpp:34] Ok: cache program 'prefix_sum'
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+ - iter 4 front 22798 discovered 632 4.598 ms
+  - opencl/reduce_by_key 0.136308 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.009335 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 4.56535 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012759 (queue: 0.006496 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.078876 (queue: 0.071808 exec: 0.06656) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.013044 (queue: 0.006144 exec: 0.001056) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.012299 (queue: 0.006944 exec: 0.001984) ms
+  - opencl/vxm/sparse/4-collect 0.241973 (queue: 0.228288 exec: 0.223232) ms
+  - opencl/vxm/sparse/5-sort 4.02798 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.136741 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:117] Ok: build program 'vector_format' in 0.000997 sec (full name 'vector_formatTYPEint')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_format'
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:117] Ok: build program 'mxv' in 0.001133 sec (full name 'mxvWARP_SIZE8BLOCK_SIZE8BLOCK_COUNT1TYPEintOP_BINARY1BAND_INTOP_BINARY2BOR_INTOP_SELECTEQZERO_INT')
+[cl_program_cache.cpp:34] Ok: cache program 'mxv'
+[cl_program_builder.cpp:117] Ok: build program 'count' in 0.001295 sec (full name 'countTYPEint')
+[cl_program_cache.cpp:34] Ok: cache program 'count'
+ - iter 5 front 8599 discovered 23430 3.927 ms
+  - opencl/mxv/config-scalar 2.46035 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.04412 (queue: 0.016256 exec: 0.01024) ms
+  - opencl/mxv/config-scalar/1-config-size 0.021034 (queue: 0.011712 exec: 0.001248) ms
+  - opencl/mxv/config-scalar/2-exec 0.024623 (queue: 0.014912 exec: 0.01008) ms
+  - opencl/vector_assign_sparse2dense 0.016402 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 6 front 1470 discovered 32029 0.179 ms
+  - opencl/mxv/config-scalar 0.091858 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.030544 (queue: 0.011712 exec: 0.006144) ms
+  - opencl/mxv/config-scalar/1-config-size 0.014495 (queue: 0.007488 exec: 0.001152) ms
+  - opencl/mxv/config-scalar/2-exec 0.017873 (queue: 0.010272 exec: 0.005856) ms
+  - opencl/vector_assign_dense2dense 0.026627 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 274
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 7 front 185 discovered 33499 0.363 ms
+  - opencl/reduce_by_key 0.052237 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001536 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.002586 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.023682 (queue: 0.011296 exec: 0.006144) ms
+  - opencl/reduce_by_key/3-copy-count 0.014136 (queue: 0.006944 exec: 0.001472) ms
+  - opencl/vector_assign_dense2dense 0.009563 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.342692 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.013528 (queue: 0.006464 exec: 0.000992) ms
+  - opencl/vxm/sparse/1-count 0.019437 (queue: 0.010816 exec: 0.006144) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.013376 (queue: 0.006176 exec: 0.000992) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.014835 (queue: 0.006496 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.029947 (queue: 0.014624 exec: 0.01008) ms
+  - opencl/vxm/sparse/5-sort 0.012093 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.052825 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 11
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 8 front 10 discovered 33684 0.182 ms
+  - opencl/reduce_by_key 0.039299 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.011918 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.162655 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.013249 (queue: 0.006848 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.01586 (queue: 0.008896 exec: 0.00416) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.013133 (queue: 0.006368 exec: 0.001152) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.012308 (queue: 0.006752 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.024851 (queue: 0.011584 exec: 0.006144) ms
+  - opencl/vxm/sparse/5-sort 0.007754 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.039398 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 2
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 9 front 2 discovered 33694 0.158 ms
+  - opencl/reduce_by_key 0.027693 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.0087 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.144691 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012302 (queue: 0.006688 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.014996 (queue: 0.008256 exec: 0.003328) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012948 (queue: 0.006592 exec: 0.00112) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.013257 (queue: 0.007232 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.023727 (queue: 0.010976 exec: 0.006144) ms
+  - opencl/vxm/sparse/5-sort 0.007319 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.027803 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 0
+[cl_vxm.hpp:126] Ok: nothing to do
+ - iter 10 front 0 discovered 33696 0.076 ms
+  - opencl/vector_assign_sparse2dense 0.008725 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.062344 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.013318 (queue: 0.00672 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.017377 (queue: 0.010656 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.013094 (queue: 0.006176 exec: 0.000992) ms
+start bfs from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 1 front 1 discovered 1 0.265 ms
+  - opencl/reduce_by_key 0.032797 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.076837 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.178491 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.024809 (queue: 0.015328 exec: 0.002048) ms
+  - opencl/vxm/sparse/1-count 0.020577 (queue: 0.010816 exec: 0.00512) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.018563 (queue: 0.009632 exec: 0.002176) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.015108 (queue: 0.006976 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.027425 (queue: 0.013152 exec: 0.00512) ms
+  - opencl/vxm/sparse/5-sort 0.002338 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.032878 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 69
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 2 front 69 discovered 2 0.219 ms
+  - opencl/reduce_by_key 0.056233 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001427 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.003863 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.024952 (queue: 0.01152 exec: 0.006144) ms
+  - opencl/reduce_by_key/3-copy-count 0.016741 (queue: 0.007232 exec: 0.001664) ms
+  - opencl/vector_assign_sparse2dense 0.008785 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.204444 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.014867 (queue: 0.007232 exec: 0.002048) ms
+  - opencl/vxm/sparse/1-count 0.021041 (queue: 0.013216 exec: 0.007168) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.015948 (queue: 0.007328 exec: 0.001568) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.013071 (queue: 0.006496 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.036543 (queue: 0.0176 exec: 0.012288) ms
+  - opencl/vxm/sparse/5-sort 0.010026 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.056324 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 961
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 3 front 561 discovered 71 0.263 ms
+  - opencl/reduce_by_key 0.046104 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001259 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.000998 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.023069 (queue: 0.012416 exec: 0.007104) ms
+  - opencl/reduce_by_key/3-copy-count 0.012175 (queue: 0.006016 exec: 0.00096) ms
+  - opencl/vector_assign_sparse2dense 0.008293 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.250357 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.01358 (queue: 0.007232 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.030308 (queue: 0.023648 exec: 0.018432) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.016871 (queue: 0.007744 exec: 0.001952) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.016205 (queue: 0.008256 exec: 0.002048) ms
+  - opencl/vxm/sparse/4-collect 0.067304 (queue: 0.050048 exec: 0.045152) ms
+  - opencl/vxm/sparse/5-sort 0.009776 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.0462 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 55291
+[cl_program_builder.cpp:78] Ok: found program 'radix_sort' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+ - iter 4 front 22798 discovered 632 1.61 ms
+  - opencl/reduce_by_key 0.107798 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.00832 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1.5898 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011723 (queue: 0.005696 exec: 0.000832) ms
+  - opencl/vxm/sparse/1-count 0.078974 (queue: 0.072416 exec: 0.066816) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012084 (queue: 0.00608 exec: 0.001216) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011489 (queue: 0.006272 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.241559 (queue: 0.22896 exec: 0.224256) ms
+  - opencl/vxm/sparse/5-sort 1.09387 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.108341 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 5 front 8599 discovered 23430 0.208 ms
+  - opencl/mxv/config-scalar 0.134346 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.028187 (queue: 0.010912 exec: 0.006144) ms
+  - opencl/mxv/config-scalar/1-config-size 0.013355 (queue: 0.006656 exec: 0.00096) ms
+  - opencl/mxv/config-scalar/2-exec 0.020881 (queue: 0.013856 exec: 0.009216) ms
+  - opencl/vector_assign_sparse2dense 0.023737 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 6 front 1470 discovered 32029 0.11 ms
+  - opencl/mxv/config-scalar 0.06672 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.022841 (queue: 0.0112 exec: 0.006144) ms
+  - opencl/mxv/config-scalar/1-config-size 0.011845 (queue: 0.005984 exec: 0.000928) ms
+  - opencl/mxv/config-scalar/2-exec 0.016256 (queue: 0.01024 exec: 0.00512) ms
+  - opencl/vector_assign_dense2dense 0.009399 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 274
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 7 front 185 discovered 33499 0.272 ms
+  - opencl/reduce_by_key 0.046506 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001865 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.001358 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.021782 (queue: 0.01024 exec: 0.00512) ms
+  - opencl/reduce_by_key/3-copy-count 0.012273 (queue: 0.00592 exec: 0.000928) ms
+  - opencl/vector_assign_dense2dense 0.007463 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.258193 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011832 (queue: 0.006208 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.01666 (queue: 0.01024 exec: 0.00512) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012461 (queue: 0.006048 exec: 0.00096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.012213 (queue: 0.006272 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.027297 (queue: 0.01424 exec: 0.009248) ms
+  - opencl/vxm/sparse/5-sort 0.007842 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.046666 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 11
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 8 front 10 discovered 33684 0.162 ms
+  - opencl/reduce_by_key 0.025609 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008618 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.147631 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011562 (queue: 0.005952 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.015074 (queue: 0.008864 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.02082 (queue: 0.005984 exec: 0.001088) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.01126 (queue: 0.0056 exec: 0.000896) ms
+  - opencl/vxm/sparse/4-collect 0.02236 (queue: 0.009824 exec: 0.00512) ms
+  - opencl/vxm/sparse/5-sort 0.00709 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.025702 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 2
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 9 front 2 discovered 33694 0.145 ms
+  - opencl/reduce_by_key 0.02479 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008452 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.132376 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011569 (queue: 0.005408 exec: 0) ms
+  - opencl/vxm/sparse/1-count 0.014549 (queue: 0.008512 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012242 (queue: 0.006016 exec: 0.000992) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011542 (queue: 0.005792 exec: 0.000896) ms
+  - opencl/vxm/sparse/4-collect 0.020548 (queue: 0.008928 exec: 0.004192) ms
+  - opencl/vxm/sparse/5-sort 0.006466 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.024883 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 0
+[cl_vxm.hpp:126] Ok: nothing to do
+ - iter 10 front 0 discovered 33696 0.068 ms
+  - opencl/vector_assign_sparse2dense 0.008258 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.054812 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011457 (queue: 0.006048 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.014476 (queue: 0.008224 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.011956 (queue: 0.005952 exec: 0.00096) ms
+start bfs from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 1 front 1 discovered 1 0.179 ms
+  - opencl/reduce_by_key 0.029735 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.043395 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.12975 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011648 (queue: 0.005696 exec: 0.000928) ms
+  - opencl/vxm/sparse/1-count 0.014669 (queue: 0.007968 exec: 0.00336) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012586 (queue: 0.006304 exec: 0.001056) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011158 (queue: 0.005312 exec: 0) ms
+  - opencl/vxm/sparse/4-collect 0.020034 (queue: 0.008224 exec: 0.003072) ms
+  - opencl/vxm/sparse/5-sort 0.001914 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.029875 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 69
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 2 front 69 discovered 2 0.177 ms
+  - opencl/reduce_by_key 0.042176 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.00129 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.001078 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.019078 (queue: 0.008928 exec: 0.004096) ms
+  - opencl/reduce_by_key/3-copy-count 0.01232 (queue: 0.005952 exec: 0.000992) ms
+  - opencl/vector_assign_sparse2dense 0.007778 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.164588 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012199 (queue: 0.006592 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.016884 (queue: 0.01008 exec: 0.00512) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012596 (queue: 0.006208 exec: 0.001056) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011334 (queue: 0.00576 exec: 0.000928) ms
+  - opencl/vxm/sparse/4-collect 0.028481 (queue: 0.017024 exec: 0.012288) ms
+  - opencl/vxm/sparse/5-sort 0.006729 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.042283 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 961
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 3 front 561 discovered 71 0.233 ms
+  - opencl/reduce_by_key 0.043612 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001036 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.000982 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.020963 (queue: 0.011008 exec: 0.006144) ms
+  - opencl/reduce_by_key/3-copy-count 0.012149 (queue: 0.005856 exec: 0.00096) ms
+  - opencl/vector_assign_sparse2dense 0.007803 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.220284 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011716 (queue: 0.005472 exec: 0.0008) ms
+  - opencl/vxm/sparse/1-count 0.028064 (queue: 0.022016 exec: 0.017408) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012104 (queue: 0.005952 exec: 0.000896) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011372 (queue: 0.005984 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.061096 (queue: 0.049472 exec: 0.045056) ms
+  - opencl/vxm/sparse/5-sort 0.006522 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.043717 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 55291
+[cl_program_builder.cpp:78] Ok: found program 'radix_sort' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+ - iter 4 front 22798 discovered 632 1.42 ms
+  - opencl/reduce_by_key 0.099556 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008792 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1.40218 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012095 (queue: 0.006208 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.078649 (queue: 0.072512 exec: 0.067584) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012563 (queue: 0.006208 exec: 0.000928) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011494 (queue: 0.005536 exec: 0) ms
+  - opencl/vxm/sparse/4-collect 0.240445 (queue: 0.227968 exec: 0.223232) ms
+  - opencl/vxm/sparse/5-sort 0.916347 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.099749 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 5 front 8599 discovered 23430 0.166 ms
+  - opencl/mxv/config-scalar 0.114764 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.028151 (queue: 0.012448 exec: 0.007168) ms
+  - opencl/mxv/config-scalar/1-config-size 0.012992 (queue: 0.00624 exec: 0.00096) ms
+  - opencl/mxv/config-scalar/2-exec 0.020755 (queue: 0.013824 exec: 0.009216) ms
+  - opencl/vector_assign_sparse2dense 0.010584 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 6 front 1470 discovered 32029 0.111 ms
+  - opencl/mxv/config-scalar 0.067764 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.023133 (queue: 0.011968 exec: 0.006432) ms
+  - opencl/mxv/config-scalar/1-config-size 0.012526 (queue: 0.006368 exec: 0.000992) ms
+  - opencl/mxv/config-scalar/2-exec 0.016867 (queue: 0.010464 exec: 0.005888) ms
+  - opencl/vector_assign_dense2dense 0.008551 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 274
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 7 front 185 discovered 33499 0.279 ms
+  - opencl/reduce_by_key 0.052654 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001349 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.00141 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.021716 (queue: 0.010048 exec: 0.00512) ms
+  - opencl/reduce_by_key/3-copy-count 0.01889 (queue: 0.006112 exec: 0.001024) ms
+  - opencl/vector_assign_dense2dense 0.007216 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.265018 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.013069 (queue: 0.007104 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.017829 (queue: 0.010848 exec: 0.006144) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012612 (queue: 0.006112 exec: 0.001024) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.012275 (queue: 0.00624 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.027244 (queue: 0.0144 exec: 0.009216) ms
+  - opencl/vxm/sparse/5-sort 0.00763 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.052774 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 11
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 8 front 10 discovered 33684 0.155 ms
+  - opencl/reduce_by_key 0.025767 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008892 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.140333 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012169 (queue: 0.006432 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.015891 (queue: 0.0088 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.013011 (queue: 0.006368 exec: 0.001088) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011702 (queue: 0.005824 exec: 0.000928) ms
+  - opencl/vxm/sparse/4-collect 0.021994 (queue: 0.010144 exec: 0.00512) ms
+  - opencl/vxm/sparse/5-sort 0.007116 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.025878 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 2
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 9 front 2 discovered 33694 0.148 ms
+  - opencl/reduce_by_key 0.025313 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008382 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.13521 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011888 (queue: 0.005536 exec: 0.0008) ms
+  - opencl/vxm/sparse/1-count 0.015733 (queue: 0.00944 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012853 (queue: 0.006144 exec: 0.001216) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.012192 (queue: 0.006048 exec: 0.000992) ms
+  - opencl/vxm/sparse/4-collect 0.020847 (queue: 0.009536 exec: 0.004096) ms
+  - opencl/vxm/sparse/5-sort 0.006493 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.025419 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 0
+[cl_vxm.hpp:126] Ok: nothing to do
+ - iter 10 front 0 discovered 33696 0.07 ms
+  - opencl/vector_assign_sparse2dense 0.008185 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.057051 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011796 (queue: 0.005472 exec: 0) ms
+  - opencl/vxm/sparse/1-count 0.015026 (queue: 0.008224 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012457 (queue: 0.00624 exec: 0.001056) ms
+start bfs from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 1 front 1 discovered 1 0.177 ms
+  - opencl/reduce_by_key 0.030256 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.040985 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.130429 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012027 (queue: 0.006464 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.014633 (queue: 0.007968 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012734 (queue: 0.006208 exec: 0.00096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011554 (queue: 0.00576 exec: 0.000928) ms
+  - opencl/vxm/sparse/4-collect 0.019982 (queue: 0.008704 exec: 0.004096) ms
+  - opencl/vxm/sparse/5-sort 0.001895 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.030348 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 69
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 2 front 69 discovered 2 0.176 ms
+  - opencl/reduce_by_key 0.043181 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001276 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.001195 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.019256 (queue: 0.008896 exec: 0.004096) ms
+  - opencl/reduce_by_key/3-copy-count 0.012925 (queue: 0.00624 exec: 0.001088) ms
+  - opencl/vector_assign_sparse2dense 0.007781 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.163916 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.01132 (queue: 0.00544 exec: 0.000768) ms
+  - opencl/vxm/sparse/1-count 0.017317 (queue: 0.010592 exec: 0.006144) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012295 (queue: 0.005984 exec: 0.00096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011193 (queue: 0.005984 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.027837 (queue: 0.016544 exec: 0.011264) ms
+  - opencl/vxm/sparse/5-sort 0.006812 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.043288 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 961
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 3 front 561 discovered 71 0.246 ms
+  - opencl/reduce_by_key 0.044386 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001013 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.000922 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.021149 (queue: 0.01072 exec: 0.006144) ms
+  - opencl/reduce_by_key/3-copy-count 0.01243 (queue: 0.005984 exec: 0.001024) ms
+  - opencl/vector_assign_sparse2dense 0.007878 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.233282 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.012056 (queue: 0.006336 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.028532 (queue: 0.022272 exec: 0.017408) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012453 (queue: 0.00624 exec: 0.00096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.0123 (queue: 0.00608 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.066583 (queue: 0.050016 exec: 0.044032) ms
+  - opencl/vxm/sparse/5-sort 0.010495 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.044497 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 55291
+[cl_program_builder.cpp:78] Ok: found program 'radix_sort' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+ - iter 4 front 22798 discovered 632 1.541 ms
+  - opencl/reduce_by_key 0.105603 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008336 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1.52312 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011469 (queue: 0.006176 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.078934 (queue: 0.072544 exec: 0.067584) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012478 (queue: 0.005856 exec: 0.00096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011361 (queue: 0.005312 exec: 0) ms
+  - opencl/vxm/sparse/4-collect 0.244055 (queue: 0.229088 exec: 0.224256) ms
+  - opencl/vxm/sparse/5-sort 1.02854 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.105779 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 5 front 8599 discovered 23430 0.202 ms
+  - opencl/mxv/config-scalar 0.137693 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.033034 (queue: 0.01392 exec: 0.007168) ms
+  - opencl/mxv/config-scalar/1-config-size 0.015017 (queue: 0.006912 exec: 0.001248) ms
+  - opencl/mxv/config-scalar/2-exec 0.022908 (queue: 0.01472 exec: 0.009216) ms
+  - opencl/vector_assign_sparse2dense 0.014995 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 6 front 1470 discovered 32029 0.115 ms
+  - opencl/mxv/config-scalar 0.070539 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.023091 (queue: 0.011872 exec: 0.006944) ms
+  - opencl/mxv/config-scalar/1-config-size 0.013871 (queue: 0.007168 exec: 0.001984) ms
+  - opencl/mxv/config-scalar/2-exec 0.018407 (queue: 0.011424 exec: 0.006144) ms
+  - opencl/vector_assign_dense2dense 0.008704 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 274
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 7 front 185 discovered 33499 0.274 ms
+  - opencl/reduce_by_key 0.04355 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001382 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.001047 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.02003 (queue: 0.009376 exec: 0.005024) ms
+  - opencl/reduce_by_key/3-copy-count 0.012143 (queue: 0.00592 exec: 0.000928) ms
+  - opencl/vector_assign_dense2dense 0.007659 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.260219 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.013786 (queue: 0.008096 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.019653 (queue: 0.013088 exec: 0.00512) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.01204 (queue: 0.00592 exec: 0.000928) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.0114 (queue: 0.005856 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.026412 (queue: 0.014144 exec: 0.009248) ms
+  - opencl/vxm/sparse/5-sort 0.007266 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.043683 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 11
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 8 front 10 discovered 33684 0.146 ms
+  - opencl/reduce_by_key 0.024562 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008312 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.132961 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011493 (queue: 0.00592 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.014919 (queue: 0.00896 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012217 (queue: 0.00624 exec: 0.000992) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011182 (queue: 0.00592 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.0207 (queue: 0.009376 exec: 0.004864) ms
+  - opencl/vxm/sparse/5-sort 0.006505 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.024659 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 2
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 9 front 2 discovered 33694 0.141 ms
+  - opencl/reduce_by_key 0.023803 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008013 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.128373 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011396 (queue: 0.00544 exec: 0) ms
+  - opencl/vxm/sparse/1-count 0.014638 (queue: 0.007904 exec: 0.003232) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.011997 (queue: 0.005824 exec: 0.000928) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011188 (queue: 0.00624 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.019554 (queue: 0.008992 exec: 0.004096) ms
+  - opencl/vxm/sparse/5-sort 0.006506 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.02391 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 0
+[cl_vxm.hpp:126] Ok: nothing to do
+ - iter 10 front 0 discovered 33696 0.067 ms
+  - opencl/vector_assign_sparse2dense 0.007872 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.054688 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011501 (queue: 0.006016 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.01441 (queue: 0.008064 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012156 (queue: 0.006048 exec: 0.00096) ms
+start bfs from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 1 front 1 discovered 1 0.171 ms
+  - opencl/reduce_by_key 0.029703 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.037141 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.128211 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011613 (queue: 0.00576 exec: 0.00096) ms
+  - opencl/vxm/sparse/1-count 0.014411 (queue: 0.008032 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012363 (queue: 0.00608 exec: 0.00096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011246 (queue: 0.006112 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.019805 (queue: 0.00848 exec: 0.004) ms
+  - opencl/vxm/sparse/5-sort 0.001922 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.029843 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 69
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 2 front 69 discovered 2 0.185 ms
+  - opencl/reduce_by_key 0.042228 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001306 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.000958 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.019192 (queue: 0.008512 exec: 0.00416) ms
+  - opencl/reduce_by_key/3-copy-count 0.011992 (queue: 0.00592 exec: 0.000928) ms
+  - opencl/vector_assign_sparse2dense 0.007955 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.172216 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011527 (queue: 0.00608 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.017223 (queue: 0.011328 exec: 0.006144) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012025 (queue: 0.006048 exec: 0.001024) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011267 (queue: 0.00624 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.027816 (queue: 0.016768 exec: 0.012288) ms
+  - opencl/vxm/sparse/5-sort 0.006574 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.04233 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 961
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 3 front 561 discovered 71 0.232 ms
+  - opencl/reduce_by_key 0.044096 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.000964 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.000927 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.021311 (queue: 0.01088 exec: 0.006144) ms
+  - opencl/reduce_by_key/3-copy-count 0.012494 (queue: 0.006272 exec: 0.00096) ms
+  - opencl/vector_assign_sparse2dense 0.008192 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.219518 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.01146 (queue: 0.005408 exec: 0) ms
+  - opencl/vxm/sparse/1-count 0.027897 (queue: 0.021888 exec: 0.017408) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012155 (queue: 0.006048 exec: 0.000928) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011274 (queue: 0.006144 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.060651 (queue: 0.049152 exec: 0.044032) ms
+  - opencl/vxm/sparse/5-sort 0.006381 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.044198 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 55291
+[cl_program_builder.cpp:78] Ok: found program 'radix_sort' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+ - iter 4 front 22798 discovered 632 1.37 ms
+  - opencl/reduce_by_key 0.096906 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.00807 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1.35401 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011798 (queue: 0.006016 exec: 0.00096) ms
+  - opencl/vxm/sparse/1-count 0.078213 (queue: 0.071392 exec: 0.06656) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.01217 (queue: 0.005856 exec: 0.000928) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011514 (queue: 0.006304 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.240889 (queue: 0.228896 exec: 0.224256) ms
+  - opencl/vxm/sparse/5-sort 0.872856 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.097086 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 5 front 8599 discovered 23430 0.155 ms
+  - opencl/mxv/config-scalar 0.107624 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.027046 (queue: 0.01216 exec: 0.007168) ms
+  - opencl/mxv/config-scalar/1-config-size 0.013035 (queue: 0.006496 exec: 0.001056) ms
+  - opencl/mxv/config-scalar/2-exec 0.020125 (queue: 0.01312 exec: 0.008416) ms
+  - opencl/vector_assign_sparse2dense 0.010278 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'count' in cache
+ - iter 6 front 1470 discovered 32029 0.108 ms
+  - opencl/mxv/config-scalar 0.066851 (queue: 0 exec: 0) ms
+  - opencl/mxv/config-scalar/0-config 0.022727 (queue: 0.011168 exec: 0.006048) ms
+  - opencl/mxv/config-scalar/1-config-size 0.01218 (queue: 0.006144 exec: 0.001056) ms
+  - opencl/mxv/config-scalar/2-exec 0.016314 (queue: 0.009632 exec: 0.005152) ms
+  - opencl/vector_assign_dense2dense 0.00803 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_format' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 274
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 7 front 185 discovered 33499 0.265 ms
+  - opencl/reduce_by_key 0.043618 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/0-alloc-buffers 0.001332 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/1-setup-kernel 0.001135 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key/2-dispatch-kernel 0.020333 (queue: 0.009664 exec: 0.00512) ms
+  - opencl/reduce_by_key/3-copy-count 0.01206 (queue: 0.005824 exec: 0.000928) ms
+  - opencl/vector_assign_dense2dense 0.007342 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.251856 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011446 (queue: 0.005824 exec: 0.001024) ms
+  - opencl/vxm/sparse/1-count 0.016284 (queue: 0.010304 exec: 0.00592) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012216 (queue: 0.006048 exec: 0.001024) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011573 (queue: 0.005248 exec: 0) ms
+  - opencl/vxm/sparse/4-collect 0.025745 (queue: 0.0136 exec: 0.009216) ms
+  - opencl/vxm/sparse/5-sort 0.007323 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.043704 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 11
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 8 front 10 discovered 33684 0.147 ms
+  - opencl/reduce_by_key 0.025151 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008522 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.133473 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011308 (queue: 0.005696 exec: 0.000928) ms
+  - opencl/vxm/sparse/1-count 0.015021 (queue: 0.008928 exec: 0.004096) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012018 (queue: 0.005856 exec: 0.000928) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011164 (queue: 0.006048 exec: 0.001024) ms
+  - opencl/vxm/sparse/4-collect 0.02093 (queue: 0.009312 exec: 0.00496) ms
+  - opencl/vxm/sparse/5-sort 0.006507 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.02526 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 2
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+ - iter 9 front 2 discovered 33694 0.141 ms
+  - opencl/reduce_by_key 0.023562 (queue: 0 exec: 0) ms
+  - opencl/vector_assign_sparse2dense 0.008096 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.127953 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011365 (queue: 0.005664 exec: 0.000928) ms
+  - opencl/vxm/sparse/1-count 0.01462 (queue: 0.007904 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.01209 (queue: 0.005984 exec: 0.001024) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.011158 (queue: 0.005312 exec: 0) ms
+  - opencl/vxm/sparse/4-collect 0.019716 (queue: 0.00896 exec: 0.004096) ms
+  - opencl/vxm/sparse/5-sort 0.006457 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.023663 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vector_assign' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 0
+[cl_vxm.hpp:126] Ok: nothing to do
+ - iter 10 front 0 discovered 33696 0.067 ms
+  - opencl/vector_assign_sparse2dense 0.008056 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 0.055013 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.011596 (queue: 0.00576 exec: 0.000832) ms
+  - opencl/vxm/sparse/1-count 0.014434 (queue: 0.00784 exec: 0.003072) ms
+  - opencl/vxm/sparse/2-copy_prods_count 0.012152 (queue: 0.00608 exec: 0.001088) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 646.822
+cpu(ms): 
+gpu(ms): 32.989, 3.491, 3.085, 3.231, 2.967, 
+ref(ms): 13.388, 
+RETURN CODE: 0

@@ -1,0 +1,2271 @@
+CMD: /home/nikita/coursework/spla/build/pr --mtxpath=/home/nikita/coursework/email-Enron/email-Enron.mtx --niters=5 --run-ref=true --run-cpu=false --run-gpu=true --platform=0 --device=0
+ENV: SPLA_WAVE_SIZE=8 SPLA_WGS=8 platform=0 device=0
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/email-Enron/email-Enron.mtx"
+ Matrix size 36692 rows, 36692 cols
+ Data: 183831 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.011401 sec 183888 lines speed 1.61291e+07 lines/sec
+ Sorted in 0.102745 sec 367662 lines
+ Reduced in 0.008422 sec 367662 lines
+ Calc stats in 0.0029 sec
+ Loaded in 0.125474 sec, 367662 edges total
+ deg: min 1, max 1383, avg 10.0202, sd 36.1005
+ distribution:
+  [    1 -     2):     31% ******************************
+  [    2 -     3):     10% **********
+  [    3 -     4):     14% **************
+  [    4 -     5):    9.2% *********
+  [    5 -     6):      6% ******
+  [    6 -     7):    5.4% *****
+  [    7 -     8):      3% ***
+  [    8 -     9):    2.2% **
+  [    9 -    10):    1.8% *
+  [   10 -    11):    1.6% *
+  [   11 -    12):    1.2% *
+  [   12 -    13):    1.1% *
+  [   13 -    27):    6.5% ******
+  [   27 -  1384):      7% ******
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform NVIDIA CUDA
+[cl_accelerator.cpp:103] Ok: select OpenCL device NVIDIA GeForce RTX 4050 Laptop GPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[cl_accelerator.cpp:85] Ok: select OpenCL platform NVIDIA CUDA
+[cl_accelerator.cpp:103] Ok: select OpenCL device NVIDIA GeForce RTX 4050 Laptop GPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc NVIDIA CUDA device: NVIDIA GeForce RTX 4050 Laptop GPU vendor:nvidia mcu:20 wave:8 mwgs:1024
+[library.cpp:166] Ok: force no acc: 0
+start pr alpha=0.85 eps 1e-06
+[cl_program_builder.cpp:117] Ok: build program 'fill' in 0.003495 sec (full name 'fillTYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'fill'
+[cl_program_builder.cpp:117] Ok: build program 'mxv' in 0.002195 sec (full name 'mxvWARP_SIZE8BLOCK_SIZE8BLOCK_COUNT1TYPEfloatOP_BINARY1MULT_FLOATOP_BINARY2PLUS_FLOATOP_SELECTALWAYS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'mxv'
+[cl_program_builder.cpp:117] Ok: build program 'vector_eadd' in 0.001364 sec (full name 'vector_eaddTYPEfloatOP_BINARYPLUS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_eadd'
+[cl_program_builder.cpp:117] Ok: build program 'vector_eadd' in 0.000934 sec (full name 'vector_eaddTYPEfloatOP_BINARYMINUS_POW2_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_eadd'
+[cl_program_builder.cpp:117] Ok: build program 'reduce_wide' in 0.001257 sec (full name 'reduce_wideWARP_SIZE8BLOCK_SIZE1024TYPEfloatOP_BINARYPLUS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_wide'
+ - iter 0 error 0.0398848 20.031 ms
+  - cl/vector_eadd_dn2dn 1.01742 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 15.7034 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 1.81165 (queue: 0.123872 exec: 0.109568) ms
+  - opencl/vector_reduce_dense 1.40558 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 1 error 0.0300332 0.23 ms
+  - cl/vector_eadd_dn2dn 0.009088 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.143412 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10798 (queue: 0.096032 exec: 0.091104) ms
+  - opencl/vector_reduce_dense 0.039123 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 2 error 0.0200267 0.167 ms
+  - cl/vector_eadd_dn2dn 0.00736 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.111296 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102536 (queue: 0.094816 exec: 0.08992) ms
+  - opencl/vector_reduce_dense 0.031942 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 3 error 0.016184 0.16 ms
+  - cl/vector_eadd_dn2dn 0.006949 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108631 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10078 (queue: 0.094144 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029607 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 4 error 0.0122321 0.16 ms
+  - cl/vector_eadd_dn2dn 0.007107 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110217 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102991 (queue: 0.096128 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028677 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 5 error 0.0100424 0.159 ms
+  - cl/vector_eadd_dn2dn 0.007065 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109058 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10157 (queue: 0.094848 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028442 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 6 error 0.00774505 0.159 ms
+  - cl/vector_eadd_dn2dn 0.007086 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108152 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100789 (queue: 0.094592 exec: 0.090016) ms
+  - opencl/vector_reduce_dense 0.029243 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 7 error 0.00637289 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007069 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108224 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100927 (queue: 0.0944 exec: 0.089952) ms
+  - opencl/vector_reduce_dense 0.027835 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 8 error 0.00493639 0.158 ms
+  - cl/vector_eadd_dn2dn 0.007079 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108439 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101328 (queue: 0.095072 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028022 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 9 error 0.00406439 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006884 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108174 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100977 (queue: 0.09376 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029843 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 10 error 0.00315136 0.16 ms
+  - cl/vector_eadd_dn2dn 0.006709 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110301 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103267 (queue: 0.094496 exec: 0.08992) ms
+  - opencl/vector_reduce_dense 0.028962 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 11 error 0.0025965 0.16 ms
+  - cl/vector_eadd_dn2dn 0.007378 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109314 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102 (queue: 0.095392 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.029531 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 12 error 0.00201315 0.165 ms
+  - cl/vector_eadd_dn2dn 0.009008 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109816 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102551 (queue: 0.094688 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.030488 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 13 error 0.00166037 0.164 ms
+  - cl/vector_eadd_dn2dn 0.00743 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110212 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103317 (queue: 0.096096 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.031015 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 14 error 0.00128672 0.169 ms
+  - cl/vector_eadd_dn2dn 0.007492 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.113612 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.106477 (queue: 0.096928 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.034206 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 15 error 0.00106262 0.169 ms
+  - cl/vector_eadd_dn2dn 0.009252 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.111994 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.104975 (queue: 0.09664 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.031938 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 16 error 0.000822876 0.161 ms
+  - cl/vector_eadd_dn2dn 0.007565 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108794 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102141 (queue: 0.095424 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.030104 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 17 error 0.000680647 0.164 ms
+  - cl/vector_eadd_dn2dn 0.006673 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110373 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103553 (queue: 0.095776 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.032638 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 18 error 0.000526592 0.164 ms
+  - cl/vector_eadd_dn2dn 0.007833 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110176 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103311 (queue: 0.096096 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.031228 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 19 error 0.000436346 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006588 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107541 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10014 (queue: 0.093568 exec: 0.08896) ms
+  - opencl/vector_reduce_dense 0.027123 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 20 error 0.000337246 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006885 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108315 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101391 (queue: 0.093888 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028632 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 21 error 0.00028004 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006634 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108166 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101142 (queue: 0.094592 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027661 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 22 error 0.000216208 0.158 ms
+  - cl/vector_eadd_dn2dn 0.00673 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109976 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102732 (queue: 0.095712 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027911 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 23 error 0.00017999 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006472 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108479 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101637 (queue: 0.094368 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.02927 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 24 error 0.000138811 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006578 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108829 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101946 (queue: 0.095296 exec: 0.089152) ms
+  - opencl/vector_reduce_dense 0.026676 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 25 error 0.00011585 0.153 ms
+  - cl/vector_eadd_dn2dn 0.0066 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106957 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100097 (queue: 0.09408 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026595 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 26 error 8.92747e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006503 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107149 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10034 (queue: 0.094336 exec: 0.089856) ms
+  - opencl/vector_reduce_dense 0.026217 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 27 error 7.46799e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006685 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107071 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100278 (queue: 0.094016 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026766 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 28 error 5.75202e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006793 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107065 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100018 (queue: 0.093728 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026262 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 29 error 4.8254e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.007068 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106817 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099852 (queue: 0.092928 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026716 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 30 error 3.71065e-05 0.166 ms
+  - cl/vector_eadd_dn2dn 0.007147 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110891 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103521 (queue: 0.095744 exec: 0.091008) ms
+  - opencl/vector_reduce_dense 0.02892 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 31 error 3.1263e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006481 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108534 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100692 (queue: 0.094144 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027242 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 32 error 2.4055e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006642 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106964 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099805 (queue: 0.093344 exec: 0.088928) ms
+  - opencl/vector_reduce_dense 0.026263 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 33 error 2.02949e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006558 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10642 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099525 (queue: 0.092896 exec: 0.088352) ms
+  - opencl/vector_reduce_dense 0.026791 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 34 error 1.56173e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006509 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109969 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103162 (queue: 0.096384 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.026586 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 35 error 1.32267e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006738 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106776 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099976 (queue: 0.093792 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026065 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 36 error 1.01921e-05 0.158 ms
+  - cl/vector_eadd_dn2dn 0.006527 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107097 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10017 (queue: 0.093504 exec: 0.089056) ms
+  - opencl/vector_reduce_dense 0.031466 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 37 error 8.68691e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006561 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107093 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100034 (queue: 0.093408 exec: 0.089024) ms
+  - opencl/vector_reduce_dense 0.027072 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 38 error 6.70418e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006623 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106865 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099977 (queue: 0.093824 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026353 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 39 error 5.73121e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006516 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107281 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100499 (queue: 0.093376 exec: 0.0888) ms
+  - opencl/vector_reduce_dense 0.026974 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 40 error 4.40256e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006613 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106946 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100016 (queue: 0.093728 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026956 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 41 error 3.75323e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.00663 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106962 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100012 (queue: 0.093376 exec: 0.088992) ms
+  - opencl/vector_reduce_dense 0.02689 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 42 error 2.90806e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006584 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108597 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101835 (queue: 0.095168 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026188 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 43 error 2.49862e-06 0.165 ms
+  - cl/vector_eadd_dn2dn 0.007529 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.116107 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.109096 (queue: 0.102016 exec: 0.090144) ms
+  - opencl/vector_reduce_dense 0.027183 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 44 error 1.92226e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006806 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110336 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103292 (queue: 0.096544 exec: 0.092096) ms
+  - opencl/vector_reduce_dense 0.026608 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 45 error 1.66779e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006607 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107348 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100483 (queue: 0.094176 exec: 0.089824) ms
+  - opencl/vector_reduce_dense 0.02665 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 46 error 1.30498e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006483 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106971 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099945 (queue: 0.093568 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026612 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 47 error 1.13115e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006543 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107397 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100478 (queue: 0.09392 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026778 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 48 error 8.8092e-07 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006525 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107839 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101001 (queue: 0.094656 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026533 (queue: 0 exec: 0) ms
+start pr alpha=0.85 eps 1e-06
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 0 error 0.0398848 0.304 ms
+  - cl/vector_eadd_dn2dn 0.010959 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.206109 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.132106 (queue: 0.099104 exec: 0.089856) ms
+  - opencl/vector_reduce_dense 0.035996 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 1 error 0.0300332 0.161 ms
+  - cl/vector_eadd_dn2dn 0.00705 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109049 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10075 (queue: 0.093152 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.030674 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 2 error 0.0200267 0.158 ms
+  - cl/vector_eadd_dn2dn 0.0069 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107833 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100583 (queue: 0.093728 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029412 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 3 error 0.016184 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006659 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107367 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100189 (queue: 0.093952 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028783 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 4 error 0.0122321 0.156 ms
+  - cl/vector_eadd_dn2dn 0.007165 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107491 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100409 (queue: 0.093536 exec: 0.089056) ms
+  - opencl/vector_reduce_dense 0.027054 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 5 error 0.0100424 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006876 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107871 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100703 (queue: 0.093632 exec: 0.088256) ms
+  - opencl/vector_reduce_dense 0.027165 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 6 error 0.00774505 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006716 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108422 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101556 (queue: 0.095072 exec: 0.090048) ms
+  - opencl/vector_reduce_dense 0.028383 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 7 error 0.00637289 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006795 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107441 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100538 (queue: 0.093728 exec: 0.089152) ms
+  - opencl/vector_reduce_dense 0.027786 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 8 error 0.00493639 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006648 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106735 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099829 (queue: 0.093472 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.02727 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 9 error 0.00406439 0.153 ms
+  - cl/vector_eadd_dn2dn 0.00661 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106583 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.09974 (queue: 0.093472 exec: 0.08896) ms
+  - opencl/vector_reduce_dense 0.02657 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 10 error 0.00315136 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006541 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107461 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100605 (queue: 0.094688 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.02606 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 11 error 0.0025965 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006781 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107378 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100362 (queue: 0.094112 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026713 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 12 error 0.00201315 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006636 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10835 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101099 (queue: 0.095104 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027162 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 13 error 0.00166037 0.156 ms
+  - cl/vector_eadd_dn2dn 0.007157 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107715 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100792 (queue: 0.09408 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.02794 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 14 error 0.00128672 0.157 ms
+  - cl/vector_eadd_dn2dn 0.0067 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108737 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101705 (queue: 0.09536 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028538 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 15 error 0.00106262 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007106 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107207 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099933 (queue: 0.093664 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029397 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 16 error 0.000822876 0.169 ms
+  - cl/vector_eadd_dn2dn 0.013128 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109786 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102842 (queue: 0.09584 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.031439 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 17 error 0.000680647 0.163 ms
+  - cl/vector_eadd_dn2dn 0.007085 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110805 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103738 (queue: 0.095648 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.030938 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 18 error 0.000526592 0.164 ms
+  - cl/vector_eadd_dn2dn 0.007737 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110124 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103189 (queue: 0.095584 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.032298 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 19 error 0.000436346 0.161 ms
+  - cl/vector_eadd_dn2dn 0.006923 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108795 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101911 (queue: 0.094464 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.031335 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 20 error 0.000337246 0.164 ms
+  - cl/vector_eadd_dn2dn 0.007908 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10891 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101995 (queue: 0.0952 exec: 0.089216) ms
+  - opencl/vector_reduce_dense 0.032632 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 21 error 0.00028004 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006704 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106738 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099887 (queue: 0.09392 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.02609 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 22 error 0.000216208 0.166 ms
+  - cl/vector_eadd_dn2dn 0.006789 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108173 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101125 (queue: 0.093888 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027958 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 23 error 0.00017999 0.159 ms
+  - cl/vector_eadd_dn2dn 0.007121 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108412 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101415 (queue: 0.094176 exec: 0.08912) ms
+  - opencl/vector_reduce_dense 0.03016 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 24 error 0.000138811 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006638 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110886 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10414 (queue: 0.097088 exec: 0.09216) ms
+  - opencl/vector_reduce_dense 0.027899 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 25 error 0.00011585 0.162 ms
+  - cl/vector_eadd_dn2dn 0.007821 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110103 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103145 (queue: 0.096256 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.030654 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 26 error 8.92747e-05 0.159 ms
+  - cl/vector_eadd_dn2dn 0.008292 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110106 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103063 (queue: 0.09664 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.026769 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 27 error 7.46799e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006617 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109666 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102783 (queue: 0.096128 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.026573 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 28 error 5.75202e-05 0.164 ms
+  - cl/vector_eadd_dn2dn 0.010838 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110149 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103198 (queue: 0.096384 exec: 0.091936) ms
+  - opencl/vector_reduce_dense 0.030056 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 29 error 4.8254e-05 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006597 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10668 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099795 (queue: 0.093568 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028252 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 30 error 3.71065e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006557 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106816 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099714 (queue: 0.09328 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026625 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 31 error 3.1263e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006581 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106227 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099451 (queue: 0.09296 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026637 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 32 error 2.4055e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006804 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107261 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100481 (queue: 0.094432 exec: 0.090048) ms
+  - opencl/vector_reduce_dense 0.026597 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 33 error 2.02949e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006812 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106609 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099682 (queue: 0.093952 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026385 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 34 error 1.56173e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006812 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10666 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.09982 (queue: 0.093472 exec: 0.088992) ms
+  - opencl/vector_reduce_dense 0.026476 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 35 error 1.32267e-05 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006549 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107679 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100324 (queue: 0.09456 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026171 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 36 error 1.01921e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006698 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106725 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.09992 (queue: 0.093568 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026354 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 37 error 8.68691e-06 0.152 ms
+  - cl/vector_eadd_dn2dn 0.006523 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106648 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099855 (queue: 0.094016 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026003 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 38 error 6.70418e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006616 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10717 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100289 (queue: 0.094176 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026295 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 39 error 5.73121e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.00679 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.1076 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100737 (queue: 0.094336 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026093 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 40 error 4.40256e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006682 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107392 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100578 (queue: 0.094208 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026456 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 41 error 3.75323e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006969 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107169 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100143 (queue: 0.093824 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026496 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 42 error 2.90806e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006677 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107174 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100251 (queue: 0.093152 exec: 0.088288) ms
+  - opencl/vector_reduce_dense 0.026466 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 43 error 2.49862e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006629 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107006 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100057 (queue: 0.09312 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026204 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 44 error 1.92226e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006616 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106245 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099317 (queue: 0.092576 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026607 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 45 error 1.66779e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006497 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106536 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099706 (queue: 0.093216 exec: 0.088864) ms
+  - opencl/vector_reduce_dense 0.026667 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 46 error 1.30498e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006977 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107379 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100463 (queue: 0.093856 exec: 0.089184) ms
+  - opencl/vector_reduce_dense 0.02713 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 47 error 1.13115e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006972 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107618 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100637 (queue: 0.093664 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026785 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 48 error 8.8092e-07 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006861 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106918 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.09985 (queue: 0.0936 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026661 (queue: 0 exec: 0) ms
+start pr alpha=0.85 eps 1e-06
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 0 error 0.0398848 0.268 ms
+  - cl/vector_eadd_dn2dn 0.010555 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.181382 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.131323 (queue: 0.105536 exec: 0.088096) ms
+  - opencl/vector_reduce_dense 0.031607 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 1 error 0.0300332 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006702 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109161 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101074 (queue: 0.094336 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029484 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 2 error 0.0200267 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006733 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108251 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101093 (queue: 0.094976 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028401 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 3 error 0.016184 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006814 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108081 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100843 (queue: 0.093888 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028358 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 4 error 0.0122321 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006518 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107743 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100586 (queue: 0.094208 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027764 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 5 error 0.0100424 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006705 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10736 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100348 (queue: 0.093856 exec: 0.089056) ms
+  - opencl/vector_reduce_dense 0.028063 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 6 error 0.00774505 0.155 ms
+  - cl/vector_eadd_dn2dn 0.00659 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107312 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100091 (queue: 0.094048 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027899 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 7 error 0.00637289 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006799 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107455 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100499 (queue: 0.0936 exec: 0.089216) ms
+  - opencl/vector_reduce_dense 0.028501 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 8 error 0.00493639 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006818 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107787 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100698 (queue: 0.093952 exec: 0.089152) ms
+  - opencl/vector_reduce_dense 0.027683 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 9 error 0.00406439 0.156 ms
+  - cl/vector_eadd_dn2dn 0.00696 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107613 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100416 (queue: 0.093984 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027996 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 10 error 0.00315136 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006684 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107582 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10057 (queue: 0.0936 exec: 0.089056) ms
+  - opencl/vector_reduce_dense 0.028366 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 11 error 0.0025965 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006834 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107509 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100467 (queue: 0.093728 exec: 0.089248) ms
+  - opencl/vector_reduce_dense 0.0272 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 12 error 0.00201315 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006785 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108453 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100889 (queue: 0.094656 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026965 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 13 error 0.00166037 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006724 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107941 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100845 (queue: 0.094816 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 14 error 0.00128672 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006648 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108033 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100944 (queue: 0.094464 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027031 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 15 error 0.00106262 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006637 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109577 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102478 (queue: 0.094112 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029005 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 16 error 0.000822876 0.17 ms
+  - cl/vector_eadd_dn2dn 0.006666 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.113035 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.105972 (queue: 0.096512 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027177 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 17 error 0.000680647 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006755 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107763 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100893 (queue: 0.094176 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027761 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 18 error 0.000526592 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006616 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108404 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101366 (queue: 0.095232 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027522 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 19 error 0.000436346 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006819 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108043 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100997 (queue: 0.09408 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026978 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 20 error 0.000337246 0.161 ms
+  - cl/vector_eadd_dn2dn 0.006684 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107778 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100927 (queue: 0.094592 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.032237 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 21 error 0.00028004 0.189 ms
+  - cl/vector_eadd_dn2dn 0.008052 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108914 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101945 (queue: 0.094816 exec: 0.089248) ms
+  - opencl/vector_reduce_dense 0.034453 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 22 error 0.000216208 0.165 ms
+  - cl/vector_eadd_dn2dn 0.007063 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.112101 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.105184 (queue: 0.09728 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.030267 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 23 error 0.00017999 0.166 ms
+  - cl/vector_eadd_dn2dn 0.009013 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.111152 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.104252 (queue: 0.097664 exec: 0.09216) ms
+  - opencl/vector_reduce_dense 0.032443 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 24 error 0.000138811 0.169 ms
+  - cl/vector_eadd_dn2dn 0.007801 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110994 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.104111 (queue: 0.095808 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.036485 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 25 error 0.00011585 0.173 ms
+  - cl/vector_eadd_dn2dn 0.011563 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110371 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103159 (queue: 0.095264 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.031929 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 26 error 8.92747e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006707 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107069 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100165 (queue: 0.093536 exec: 0.089056) ms
+  - opencl/vector_reduce_dense 0.02701 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 27 error 7.46799e-05 0.159 ms
+  - cl/vector_eadd_dn2dn 0.007153 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108454 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101441 (queue: 0.094528 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028603 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 28 error 5.75202e-05 0.161 ms
+  - cl/vector_eadd_dn2dn 0.007343 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.1108 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103755 (queue: 0.096224 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.029343 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 29 error 4.8254e-05 0.158 ms
+  - cl/vector_eadd_dn2dn 0.006687 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108931 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101985 (queue: 0.095072 exec: 0.090368) ms
+  - opencl/vector_reduce_dense 0.029414 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 30 error 3.71065e-05 0.158 ms
+  - cl/vector_eadd_dn2dn 0.007292 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108479 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101434 (queue: 0.093888 exec: 0.089024) ms
+  - opencl/vector_reduce_dense 0.02898 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 31 error 3.1263e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006719 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109462 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102567 (queue: 0.095392 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026515 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 32 error 2.4055e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006682 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.1077 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100659 (queue: 0.094016 exec: 0.089152) ms
+  - opencl/vector_reduce_dense 0.026715 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 33 error 2.02949e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006664 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10738 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100317 (queue: 0.09424 exec: 0.089888) ms
+  - opencl/vector_reduce_dense 0.026909 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 34 error 1.56173e-05 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006626 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106962 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099901 (queue: 0.093056 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026534 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 35 error 1.32267e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006626 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10677 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10002 (queue: 0.093568 exec: 0.089056) ms
+  - opencl/vector_reduce_dense 0.026936 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 36 error 1.01921e-05 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006844 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107863 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100762 (queue: 0.094624 exec: 0.09008) ms
+  - opencl/vector_reduce_dense 0.026347 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 37 error 8.68691e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006966 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107359 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100298 (queue: 0.094144 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026875 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 38 error 6.70418e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006889 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106964 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10002 (queue: 0.093344 exec: 0.088896) ms
+  - opencl/vector_reduce_dense 0.026634 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 39 error 5.73121e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.009339 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107408 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100526 (queue: 0.093824 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026332 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 40 error 4.40256e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006549 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108469 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101399 (queue: 0.095008 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026593 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 41 error 3.75323e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006543 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106644 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099779 (queue: 0.09328 exec: 0.088928) ms
+  - opencl/vector_reduce_dense 0.026506 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 42 error 2.90806e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006717 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106766 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099797 (queue: 0.093344 exec: 0.088864) ms
+  - opencl/vector_reduce_dense 0.026339 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 43 error 2.49862e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006709 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10758 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100692 (queue: 0.094368 exec: 0.089984) ms
+  - opencl/vector_reduce_dense 0.026313 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 44 error 1.92226e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006684 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106627 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099614 (queue: 0.093792 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026518 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 45 error 1.66779e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006613 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106376 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099386 (queue: 0.092928 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026713 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 46 error 1.30498e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006685 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109764 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099401 (queue: 0.093344 exec: 0.088768) ms
+  - opencl/vector_reduce_dense 0.026566 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 47 error 1.13115e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006749 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107382 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100311 (queue: 0.093536 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026754 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 48 error 8.8092e-07 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006701 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106985 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099975 (queue: 0.094208 exec: 0.089824) ms
+  - opencl/vector_reduce_dense 0.026619 (queue: 0 exec: 0) ms
+start pr alpha=0.85 eps 1e-06
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 0 error 0.0398848 0.246 ms
+  - cl/vector_eadd_dn2dn 0.010455 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.166669 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.125503 (queue: 0.098304 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.030637 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 1 error 0.0300332 0.162 ms
+  - cl/vector_eadd_dn2dn 0.006791 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.112655 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.104811 (queue: 0.094176 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028205 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 2 error 0.0200267 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006811 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107588 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100474 (queue: 0.094496 exec: 0.09008) ms
+  - opencl/vector_reduce_dense 0.027957 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 3 error 0.016184 0.158 ms
+  - cl/vector_eadd_dn2dn 0.006688 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110511 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10356 (queue: 0.097312 exec: 0.09216) ms
+  - opencl/vector_reduce_dense 0.027055 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 4 error 0.0122321 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006652 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107751 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10091 (queue: 0.094304 exec: 0.08912) ms
+  - opencl/vector_reduce_dense 0.026778 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 5 error 0.0100424 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006628 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106996 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100015 (queue: 0.093536 exec: 0.089152) ms
+  - opencl/vector_reduce_dense 0.026715 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 6 error 0.00774505 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006682 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107561 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100608 (queue: 0.094496 exec: 0.09008) ms
+  - opencl/vector_reduce_dense 0.026964 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 7 error 0.00637289 0.158 ms
+  - cl/vector_eadd_dn2dn 0.006476 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107247 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100324 (queue: 0.093504 exec: 0.088928) ms
+  - opencl/vector_reduce_dense 0.030669 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 8 error 0.00493639 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006699 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106972 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099894 (queue: 0.09408 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027143 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 9 error 0.00406439 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006712 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107043 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100135 (queue: 0.093792 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027038 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 10 error 0.00315136 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006732 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107207 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100305 (queue: 0.094304 exec: 0.08992) ms
+  - opencl/vector_reduce_dense 0.026628 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 11 error 0.0025965 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006514 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106439 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.09958 (queue: 0.092768 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026879 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 12 error 0.00201315 0.154 ms
+  - cl/vector_eadd_dn2dn 0.007186 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107059 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100109 (queue: 0.09424 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026748 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 13 error 0.00166037 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006976 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10636 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099419 (queue: 0.093376 exec: 0.088832) ms
+  - opencl/vector_reduce_dense 0.028208 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 14 error 0.00128672 0.156 ms
+  - cl/vector_eadd_dn2dn 0.00702 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107586 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100492 (queue: 0.093856 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027728 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 15 error 0.00106262 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006654 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107605 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100528 (queue: 0.09456 exec: 0.089984) ms
+  - opencl/vector_reduce_dense 0.02681 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 16 error 0.000822876 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006833 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107995 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101022 (queue: 0.094592 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027372 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 17 error 0.000680647 0.155 ms
+  - cl/vector_eadd_dn2dn 0.007031 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106829 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099922 (queue: 0.093184 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026992 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 18 error 0.000526592 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006732 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107864 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100965 (queue: 0.09424 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026737 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 19 error 0.000436346 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006599 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107571 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100225 (queue: 0.093536 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026619 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 20 error 0.000337246 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006605 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108139 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101151 (queue: 0.0952 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028093 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 21 error 0.00028004 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006773 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106725 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099716 (queue: 0.093504 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027058 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 22 error 0.000216208 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006596 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106945 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100165 (queue: 0.09344 exec: 0.08896) ms
+  - opencl/vector_reduce_dense 0.026869 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 23 error 0.00017999 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006659 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106891 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099982 (queue: 0.093792 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.02781 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 24 error 0.000138811 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007197 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107901 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100983 (queue: 0.094304 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028212 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 25 error 0.00011585 0.162 ms
+  - cl/vector_eadd_dn2dn 0.007386 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107566 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100531 (queue: 0.093952 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.032572 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 26 error 8.92747e-05 0.161 ms
+  - cl/vector_eadd_dn2dn 0.007376 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109365 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102215 (queue: 0.094912 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029814 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 27 error 7.46799e-05 0.163 ms
+  - cl/vector_eadd_dn2dn 0.007532 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.111045 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10419 (queue: 0.096352 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.030054 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 28 error 5.75202e-05 0.164 ms
+  - cl/vector_eadd_dn2dn 0.006938 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109903 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103105 (queue: 0.09584 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.032752 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 29 error 4.8254e-05 0.164 ms
+  - cl/vector_eadd_dn2dn 0.006713 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.112692 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.105648 (queue: 0.098368 exec: 0.09216) ms
+  - opencl/vector_reduce_dense 0.030478 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 30 error 3.71065e-05 0.166 ms
+  - cl/vector_eadd_dn2dn 0.007002 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.11232 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.105469 (queue: 0.096704 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.032618 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 31 error 3.1263e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006852 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108534 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101685 (queue: 0.095264 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027527 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 32 error 2.4055e-05 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006715 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107159 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100219 (queue: 0.094048 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027372 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 33 error 2.02949e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006675 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108366 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101192 (queue: 0.094208 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027413 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 34 error 1.56173e-05 0.156 ms
+  - cl/vector_eadd_dn2dn 0.006898 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107511 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100612 (queue: 0.094432 exec: 0.089984) ms
+  - opencl/vector_reduce_dense 0.027882 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 35 error 1.32267e-05 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006596 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.1073 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100412 (queue: 0.093248 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.027707 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 36 error 1.01921e-05 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006594 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107985 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101121 (queue: 0.0944 exec: 0.089216) ms
+  - opencl/vector_reduce_dense 0.029075 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 37 error 8.68691e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006655 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108862 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101803 (queue: 0.095136 exec: 0.09008) ms
+  - opencl/vector_reduce_dense 0.026686 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 38 error 6.70418e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006818 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106884 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099919 (queue: 0.093344 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026802 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 39 error 5.73121e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006644 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107565 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100404 (queue: 0.094144 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027363 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 40 error 4.40256e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006835 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106542 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099732 (queue: 0.093056 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026748 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 41 error 3.75323e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006925 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107372 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100441 (queue: 0.094176 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027255 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 42 error 2.90806e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006923 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107412 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100393 (queue: 0.093952 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026686 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 43 error 2.49862e-06 0.152 ms
+  - cl/vector_eadd_dn2dn 0.006612 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106075 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.098965 (queue: 0.092224 exec: 0.08784) ms
+  - opencl/vector_reduce_dense 0.026109 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 44 error 1.92226e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006716 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107418 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100352 (queue: 0.0936 exec: 0.089024) ms
+  - opencl/vector_reduce_dense 0.026683 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 45 error 1.66779e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.00667 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108289 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100861 (queue: 0.094752 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026722 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 46 error 1.30498e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006712 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106588 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099673 (queue: 0.0928 exec: 0.088192) ms
+  - opencl/vector_reduce_dense 0.026253 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 47 error 1.13115e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006629 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107396 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100566 (queue: 0.0936 exec: 0.089184) ms
+  - opencl/vector_reduce_dense 0.026372 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 48 error 8.8092e-07 0.154 ms
+  - cl/vector_eadd_dn2dn 0.00694 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107607 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10074 (queue: 0.094432 exec: 0.09008) ms
+  - opencl/vector_reduce_dense 0.026564 (queue: 0 exec: 0) ms
+start pr alpha=0.85 eps 1e-06
+[cl_program_builder.cpp:78] Ok: found program 'fill' in cache
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 0 error 0.0398848 0.257 ms
+  - cl/vector_eadd_dn2dn 0.01072 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.170572 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.124358 (queue: 0.099616 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.035777 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 1 error 0.0300332 0.161 ms
+  - cl/vector_eadd_dn2dn 0.006869 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110057 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102183 (queue: 0.094016 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.030101 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 2 error 0.0200267 0.158 ms
+  - cl/vector_eadd_dn2dn 0.006925 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108448 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101163 (queue: 0.094208 exec: 0.089792) ms
+  - opencl/vector_reduce_dense 0.028823 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 3 error 0.016184 0.158 ms
+  - cl/vector_eadd_dn2dn 0.007198 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108834 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101664 (queue: 0.094496 exec: 0.089184) ms
+  - opencl/vector_reduce_dense 0.028697 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 4 error 0.0122321 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006559 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108602 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10154 (queue: 0.094976 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027728 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 5 error 0.0100424 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006838 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106986 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100019 (queue: 0.09424 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027357 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 6 error 0.00774505 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006697 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107694 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10019 (queue: 0.093568 exec: 0.08912) ms
+  - opencl/vector_reduce_dense 0.031522 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 7 error 0.00637289 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006667 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110496 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103434 (queue: 0.096768 exec: 0.092224) ms
+  - opencl/vector_reduce_dense 0.02668 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 8 error 0.00493639 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006745 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108248 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101288 (queue: 0.094464 exec: 0.090016) ms
+  - opencl/vector_reduce_dense 0.026427 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 9 error 0.00406439 0.156 ms
+  - cl/vector_eadd_dn2dn 0.00749 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108413 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101507 (queue: 0.09504 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.026918 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 10 error 0.00315136 0.154 ms
+  - cl/vector_eadd_dn2dn 0.00674 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107012 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100119 (queue: 0.0936 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027072 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 11 error 0.0025965 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006662 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107116 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10013 (queue: 0.093984 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026789 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 12 error 0.00201315 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006698 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106964 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100037 (queue: 0.09376 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027753 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 13 error 0.00166037 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006633 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107091 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100108 (queue: 0.093856 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026748 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 14 error 0.00128672 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006709 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108031 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101134 (queue: 0.094656 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.02684 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 15 error 0.00106262 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006937 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107116 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100227 (queue: 0.093376 exec: 0.088896) ms
+  - opencl/vector_reduce_dense 0.027057 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 16 error 0.000822876 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006893 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107444 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100626 (queue: 0.093824 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027054 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 17 error 0.000680647 0.155 ms
+  - cl/vector_eadd_dn2dn 0.007256 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106958 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100127 (queue: 0.093728 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027416 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 18 error 0.000526592 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006611 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107853 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100962 (queue: 0.094624 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.027087 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 19 error 0.000436346 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006953 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108434 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101523 (queue: 0.094464 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.027774 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 20 error 0.000337246 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007412 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109364 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102379 (queue: 0.095616 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.027022 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 21 error 0.00028004 0.157 ms
+  - cl/vector_eadd_dn2dn 0.006892 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108472 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101456 (queue: 0.094624 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028136 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 22 error 0.000216208 0.161 ms
+  - cl/vector_eadd_dn2dn 0.007995 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.10986 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102992 (queue: 0.096576 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.029641 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 23 error 0.00017999 0.162 ms
+  - cl/vector_eadd_dn2dn 0.006798 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.111335 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.104456 (queue: 0.096288 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.030398 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 24 error 0.000138811 0.158 ms
+  - cl/vector_eadd_dn2dn 0.00703 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109459 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102563 (queue: 0.095168 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028101 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 25 error 0.00011585 0.158 ms
+  - cl/vector_eadd_dn2dn 0.007015 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107846 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100806 (queue: 0.093952 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029413 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 26 error 8.92747e-05 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007913 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107915 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100919 (queue: 0.093696 exec: 0.089024) ms
+  - opencl/vector_reduce_dense 0.027556 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 27 error 7.46799e-05 0.162 ms
+  - cl/vector_eadd_dn2dn 0.006735 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.112193 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.105273 (queue: 0.097376 exec: 0.091136) ms
+  - opencl/vector_reduce_dense 0.029943 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 28 error 5.75202e-05 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006843 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109774 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102846 (queue: 0.095296 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.029421 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 29 error 4.8254e-05 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007387 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108593 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101616 (queue: 0.094144 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.028009 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 30 error 3.71065e-05 0.16 ms
+  - cl/vector_eadd_dn2dn 0.006795 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110752 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103809 (queue: 0.09584 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028784 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 31 error 3.1263e-05 0.161 ms
+  - cl/vector_eadd_dn2dn 0.008351 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107787 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100987 (queue: 0.093888 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.031418 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 32 error 2.4055e-05 0.163 ms
+  - cl/vector_eadd_dn2dn 0.008423 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109033 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.102 (queue: 0.095552 exec: 0.08992) ms
+  - opencl/vector_reduce_dense 0.029957 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 33 error 2.02949e-05 0.163 ms
+  - cl/vector_eadd_dn2dn 0.007564 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110929 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.10411 (queue: 0.096384 exec: 0.090048) ms
+  - opencl/vector_reduce_dense 0.030575 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 34 error 1.56173e-05 0.159 ms
+  - cl/vector_eadd_dn2dn 0.007081 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.110051 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103185 (queue: 0.095296 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.02852 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 35 error 1.32267e-05 0.158 ms
+  - cl/vector_eadd_dn2dn 0.007089 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108556 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101606 (queue: 0.095104 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.029724 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 36 error 1.01921e-05 0.163 ms
+  - cl/vector_eadd_dn2dn 0.006949 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.112672 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.105693 (queue: 0.096384 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.02987 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 37 error 8.68691e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.00689 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.109978 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.103171 (queue: 0.097024 exec: 0.09216) ms
+  - opencl/vector_reduce_dense 0.026556 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 38 error 6.70418e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006829 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106717 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099805 (queue: 0.09344 exec: 0.088928) ms
+  - opencl/vector_reduce_dense 0.026753 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 39 error 5.73121e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.00664 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107415 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100528 (queue: 0.093504 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.027688 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 40 error 4.40256e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.007074 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107983 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101099 (queue: 0.094144 exec: 0.089248) ms
+  - opencl/vector_reduce_dense 0.029268 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 41 error 3.75323e-06 0.162 ms
+  - cl/vector_eadd_dn2dn 0.006706 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.111729 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.104921 (queue: 0.09808 exec: 0.093184) ms
+  - opencl/vector_reduce_dense 0.030163 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 42 error 2.90806e-06 0.157 ms
+  - cl/vector_eadd_dn2dn 0.00682 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.108719 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101701 (queue: 0.095648 exec: 0.090112) ms
+  - opencl/vector_reduce_dense 0.028206 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 43 error 2.49862e-06 0.159 ms
+  - cl/vector_eadd_dn2dn 0.006744 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107875 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.101113 (queue: 0.095232 exec: 0.089952) ms
+  - opencl/vector_reduce_dense 0.027249 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 44 error 1.92226e-06 0.155 ms
+  - cl/vector_eadd_dn2dn 0.006848 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107981 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100177 (queue: 0.09392 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026711 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 45 error 1.66779e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.007092 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106676 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099875 (queue: 0.093312 exec: 0.088064) ms
+  - opencl/vector_reduce_dense 0.026692 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 46 error 1.30498e-06 0.154 ms
+  - cl/vector_eadd_dn2dn 0.006888 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107579 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100515 (queue: 0.094144 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026434 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 47 error 1.13115e-06 0.153 ms
+  - cl/vector_eadd_dn2dn 0.006787 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.106722 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.099768 (queue: 0.093696 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026438 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'mxv' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_wide' in cache
+ - iter 48 error 8.8092e-07 0.154 ms
+  - cl/vector_eadd_dn2dn 0.00666 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector 0.107187 (queue: 0 exec: 0) ms
+  - opencl/mxv/vector/0-exec 0.100285 (queue: 0.093664 exec: 0.089088) ms
+  - opencl/vector_reduce_dense 0.026473 (queue: 0 exec: 0) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 2769.75
+cpu(ms): 
+gpu(ms): 28.37, 8.233, 8.24, 8.171, 8.201, 
+ref(ms): 343.946, 
+RETURN CODE: 0
