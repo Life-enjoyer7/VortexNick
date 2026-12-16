@@ -1,0 +1,2219 @@
+CMD: ./run_vortex.sh 4 2 8 2 32 1 16 rtl /home/nikita/coursework/vortex3 /home/nikita/coursework/spla /home/nikita/coursework/minnesota/minnesota.mtx 8 yes sssp 0
+Loading matrix-market coordinate format data... 
+ Reading from "/home/nikita/coursework/minnesota/minnesota.mtx"
+ Matrix size 2642 rows, 2642 cols
+ Data: 3303 directed edges
+ Opt: remove self-loops
+ Opt: offset indices by -1
+ Opt: double edges
+ Reading data: ||||||||||||||||||||||||||||||||||| 100%
+ Parsed in 0.000368 sec 3317 lines speed 9.01359e+06 lines/sec
+ Sorted in 0.001435 sec 6606 lines
+ Reduced in 0.000216 sec 6606 lines
+ Calc stats in 0.000236 sec
+ Loaded in 0.002259 sec, 6606 edges total
+ deg: min 1, max 5, avg 2.50038, sd 0.748721
+ distribution:
+  [   1 -    3):     58% **********************************************************
+  [   3 -    4):     30% ******************************
+  [   4 -    5):     12% ***********
+  [   5 -    6):      0% 
+[library.cpp:142] Ok: set new message callback
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+CONFIGS: num_threads=8, num_warps=2, num_cores=4, num_clusters=2, socket_size=1, local_mem_base=0x1fff80000, num_barriers=8
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:16
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+[cl_accelerator.cpp:62] Ok: Initialize accelerator: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:16
+[cl_accelerator.cpp:85] Ok: select OpenCL platform Portable Computing Language
+[cl_accelerator.cpp:103] Ok: select OpenCL device Vortex OpenGPU
+[cl_accelerator.cpp:222] Ok: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:16
+[cl_alloc_linear.cpp:43] Ok: preallocate 1048576
+[cl_accelerator.cpp:249] Ok: configure 1 queues for computations
+env: OpenCL Acc Portable Computing Language device: Vortex OpenGPU vendor:vortex mcu:8 wave:8 mwgs:16
+[library.cpp:166] Ok: force no acc: 0
+start sssp from 0 (push_pull 5.000000%)
+[cl_program_builder.cpp:117] Ok: build program 'fill' in 1.37409 sec (full name 'fillTYPEfloat')
+[cl_program_cache.cpp:34] Ok: cache program 'fill'
+[cl_program_builder.cpp:117] Ok: build program 'vxm' in 4.01706 sec (full name 'vxmBLOCK_SIZE8TYPEfloatOP_BINARY1PLUS_FLOATOP_BINARY2MIN_FLOATOP_SELECTALWAYS_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vxm'
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:117] Ok: build program 'reduce_by_key' in 0.345133 sec (full name 'reduce_by_keyTYPEfloatBLOCK_SIZE16OP_BINARYMIN_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'reduce_by_key'
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:117] Ok: build program 'vector_eadd_fdb' in 0.298041 sec (full name 'vector_eadd_fdbTYPEfloatOP_BINARYMIN_FLOAT')
+[cl_program_cache.cpp:34] Ok: cache program 'vector_eadd_fdb'
+ - iter 1 feed 1 7945.64 ms
+  - cl/vector_eadd_fdb_sp2dn 937.235 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 345.298 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7008.22 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.8327 (queue: 1.63888 exec: 0.718458) ms
+  - opencl/vxm/sparse/1-count 530.669 (queue: 530.592 exec: 403.915) ms
+  - opencl/vxm/sparse/2-copy_prods_count 67.4867 (queue: 67.4355 exec: 67.4291) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.28333 (queue: 1.26359 exec: 0.617698) ms
+  - opencl/vxm/sparse/4-collect 641.197 (queue: 641.117 exec: 539.444) ms
+  - opencl/vxm/sparse/5-sort 0.036311 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 345.311 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 3
+[cl_program_builder.cpp:117] Ok: build program 'sort_bitonic' in 0.418128 sec (full name 'sort_bitonicTYPEfloatBLOCK_SIZE2048')
+[cl_program_cache.cpp:34] Ok: cache program 'sort_bitonic'
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 2 feed 2 4567.66 ms
+  - cl/vector_eadd_fdb_sp2dn 634.193 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 625.441 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 3933.37 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.813896 (queue: 0.73733 exec: 0.684438) ms
+  - opencl/vxm/sparse/1-count 485.81 (queue: 485.739 exec: 485.737) ms
+  - opencl/vxm/sparse/2-copy_prods_count 72.3443 (queue: 72.2496 exec: 72.2448) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.871492 (queue: 0.801669 exec: 0.774111) ms
+  - opencl/vxm/sparse/4-collect 713.198 (queue: 713.113 exec: 713.109) ms
+  - opencl/vxm/sparse/5-sort 418.291 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 625.444 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 4
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 3 feed 2 3956.75 ms
+  - cl/vector_eadd_fdb_sp2dn 622.421 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 644.942 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 3334.23 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.853507 (queue: 0.786418 exec: 0.728976) ms
+  - opencl/vxm/sparse/1-count 381.103 (queue: 381.033 exec: 380.955) ms
+  - opencl/vxm/sparse/2-copy_prods_count 65.3247 (queue: 64.8602 exec: 64.82) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.966845 (queue: 0.891652 exec: 0.804302) ms
+  - opencl/vxm/sparse/4-collect 630.841 (queue: 630.758 exec: 630.721) ms
+  - opencl/vxm/sparse/5-sort 0.062803 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 644.946 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 4
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 4 feed 2 3927.95 ms
+  - cl/vector_eadd_fdb_sp2dn 618.458 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 650.456 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 3309.39 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.790571 (queue: 0.697351 exec: 0.694928) ms
+  - opencl/vxm/sparse/1-count 377.036 (queue: 376.967 exec: 376.92) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.185 (queue: 62.1273 exec: 62.071) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.792676 (queue: 0.736578 exec: 0.719854) ms
+  - opencl/vxm/sparse/4-collect 625.395 (queue: 625.31 exec: 625.309) ms
+  - opencl/vxm/sparse/5-sort 0.088145 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 650.46 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 7
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 5 feed 4 4949.3 ms
+  - cl/vector_eadd_fdb_sp2dn 603.524 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 808.156 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 4345.66 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.760438 (queue: 0.698089 exec: 0.695784) ms
+  - opencl/vxm/sparse/1-count 377.184 (queue: 377.119 exec: 377.105) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.6568 (queue: 61.5977 exec: 61.5676) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.812083 (queue: 0.752821 exec: 0.74392) ms
+  - opencl/vxm/sparse/4-collect 721.408 (queue: 721.317 exec: 721.277) ms
+  - opencl/vxm/sparse/5-sort 0.117845 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 808.159 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 10
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 6 feed 5 6005.44 ms
+  - cl/vector_eadd_fdb_sp2dn 618.94 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 948.912 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 5386.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.917094 (queue: 0.834589 exec: 0.810823) ms
+  - opencl/vxm/sparse/1-count 389.002 (queue: 388.64 exec: 388.583) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.4893 (queue: 62.3388 exec: 62.2914) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.953268 (queue: 0.809677 exec: 0.805943) ms
+  - opencl/vxm/sparse/4-collect 664.339 (queue: 664.152 exec: 664.106) ms
+  - opencl/vxm/sparse/5-sort 0.093446 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 948.915 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 11
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 7 feed 6 5913.38 ms
+  - cl/vector_eadd_fdb_sp2dn 581.961 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 958.2 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 5331.33 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.997398 (queue: 0.869479 exec: 0.810913) ms
+  - opencl/vxm/sparse/1-count 389.784 (queue: 389.614 exec: 389.597) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.3988 (queue: 62.2308 exec: 62.1905) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.978174 (queue: 0.814187 exec: 0.805963) ms
+  - opencl/vxm/sparse/4-collect 660.997 (queue: 660.858 exec: 660.805) ms
+  - opencl/vxm/sparse/5-sort 0.102335 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 958.203 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 16
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 8 feed 7 6147.92 ms
+  - cl/vector_eadd_fdb_sp2dn 609.136 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1202.07 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 5538.68 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.755072 (queue: 0.596741 exec: 0.593337) ms
+  - opencl/vxm/sparse/1-count 387.213 (queue: 387.013 exec: 387.01) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.9108 (queue: 62.6924 exec: 62.6611) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.00959 (queue: 0.808965 exec: 0.773338) ms
+  - opencl/vxm/sparse/4-collect 602.185 (queue: 602.028 exec: 601.969) ms
+  - opencl/vxm/sparse/5-sort 0.07461 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1202.08 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 18
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 9 feed 8 7452.47 ms
+  - cl/vector_eadd_fdb_sp2dn 589.315 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1329.18 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 6863.04 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.945877 (queue: 0.790921 exec: 0.747701) ms
+  - opencl/vxm/sparse/1-count 393.562 (queue: 393.403 exec: 393.381) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.6347 (queue: 61.4841 exec: 61.4328) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.829401 (queue: 0.661585 exec: 0.657633) ms
+  - opencl/vxm/sparse/4-collect 664.167 (queue: 664.005 exec: 663.961) ms
+  - opencl/vxm/sparse/5-sort 0.09684 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1329.19 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 16
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 10 feed 7 6313.94 ms
+  - cl/vector_eadd_fdb_sp2dn 575.932 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1214.14 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 5737.91 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.03106 (queue: 0.875401 exec: 0.817366) ms
+  - opencl/vxm/sparse/1-count 423.99 (queue: 423.903 exec: 423.848) ms
+  - opencl/vxm/sparse/2-copy_prods_count 76.7032 (queue: 76.6061 exec: 76.6025) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.20855 (queue: 1.07215 exec: 1.06637) ms
+  - opencl/vxm/sparse/4-collect 726.609 (queue: 726.524 exec: 726.467) ms
+  - opencl/vxm/sparse/5-sort 0.086562 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1214.15 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 18
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 11 feed 8 7398.09 ms
+  - cl/vector_eadd_fdb_sp2dn 607.49 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1283.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 6790.51 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.800635 (queue: 0.773672 exec: 0.769768) ms
+  - opencl/vxm/sparse/1-count 407.492 (queue: 407.357 exec: 407.355) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.1273 (queue: 60.9866 exec: 60.9769) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.932687 (queue: 0.772879 exec: 0.735421) ms
+  - opencl/vxm/sparse/4-collect 603.69 (queue: 603.615 exec: 603.452) ms
+  - opencl/vxm/sparse/5-sort 0.086428 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1283.71 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 20
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 12 feed 12 7471.68 ms
+  - cl/vector_eadd_fdb_sp2dn 562.834 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1405.61 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 6908.75 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.721151 (queue: 0.566292 exec: 0.516291) ms
+  - opencl/vxm/sparse/1-count 379.161 (queue: 379.03 exec: 378.998) ms
+  - opencl/vxm/sparse/2-copy_prods_count 63.9386 (queue: 63.8183 exec: 63.7895) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.656607 (queue: 0.587322 exec: 0.539192) ms
+  - opencl/vxm/sparse/4-collect 675.508 (queue: 675.365 exec: 675.34) ms
+  - opencl/vxm/sparse/5-sort 0.086602 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1405.61 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 31
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 13 feed 13 8217.45 ms
+  - cl/vector_eadd_fdb_sp2dn 598.266 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1924.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7619.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.772198 (queue: 0.637224 exec: 0.591384) ms
+  - opencl/vxm/sparse/1-count 435.567 (queue: 435.397 exec: 435.361) ms
+  - opencl/vxm/sparse/2-copy_prods_count 60.9924 (queue: 60.8372 exec: 60.8079) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.972371 (queue: 0.819264 exec: 0.765658) ms
+  - opencl/vxm/sparse/4-collect 605.912 (queue: 605.766 exec: 605.732) ms
+  - opencl/vxm/sparse/5-sort 0.089668 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1924.31 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 34
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:117] Ok: build program 'prefix_sum' in 0.523165 sec (full name 'prefix_sumTYPEuintBLOCK_SIZE16WARP_SIZE8LM_NUM_MEM_BANKS32OP_BINARYPLUS_UINT')
+[cl_program_cache.cpp:34] Ok: cache program 'prefix_sum'
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 14 feed 13 13335.8 ms
+  - cl/vector_eadd_fdb_sp2dn 693.957 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3169.12 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 12641.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.07455 (queue: 0.941275 exec: 0.938869) ms
+  - opencl/vxm/sparse/1-count 429.223 (queue: 429.14 exec: 429.133) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3551 (queue: 61.201 exec: 61.1816) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.84801 (queue: 0.687304 exec: 0.684848) ms
+  - opencl/vxm/sparse/4-collect 639.313 (queue: 639.18 exec: 639.157) ms
+  - opencl/vxm/sparse/5-sort 0.081959 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3169.12 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 31
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 15 feed 12 8142.14 ms
+  - cl/vector_eadd_fdb_sp2dn 610.778 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1955.85 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7531.27 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.06633 (queue: 0.911457 exec: 0.77989) ms
+  - opencl/vxm/sparse/1-count 376.506 (queue: 376.149 exec: 376.113) ms
+  - opencl/vxm/sparse/2-copy_prods_count 63.9627 (queue: 63.9334 exec: 63.9286) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.650893 (queue: 0.59614 exec: 0.59323) ms
+  - opencl/vxm/sparse/4-collect 625.146 (queue: 624.976 exec: 624.974) ms
+  - opencl/vxm/sparse/5-sort 0.102344 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1955.85 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 30
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 16 feed 12 8160.42 ms
+  - cl/vector_eadd_fdb_sp2dn 570.116 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1851.39 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7590.09 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.989837 (queue: 0.868352 exec: 0.736508) ms
+  - opencl/vxm/sparse/1-count 387.56 (queue: 387.533 exec: 387.507) ms
+  - opencl/vxm/sparse/2-copy_prods_count 72.8971 (queue: 72.8162 exec: 72.8137) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.642194 (queue: 0.570997 exec: 0.566256) ms
+  - opencl/vxm/sparse/4-collect 628.589 (queue: 628.422 exec: 628.419) ms
+  - opencl/vxm/sparse/5-sort 0.084635 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1851.4 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 32
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 17 feed 15 8524.97 ms
+  - cl/vector_eadd_fdb_sp2dn 602.837 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1948.92 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7922.04 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.633922 (queue: 0.506678 exec: 0.505253) ms
+  - opencl/vxm/sparse/1-count 439.239 (queue: 439.152 exec: 439.15) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.4179 (queue: 71.3434 exec: 71.3074) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.72552 (queue: 0.571555 exec: 0.521989) ms
+  - opencl/vxm/sparse/4-collect 614.445 (queue: 614.384 exec: 614.355) ms
+  - opencl/vxm/sparse/5-sort 0.067868 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1948.92 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 38
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 18 feed 16 13517.6 ms
+  - cl/vector_eadd_fdb_sp2dn 669.154 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3050.27 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 12848.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.696582 (queue: 0.563738 exec: 0.528618) ms
+  - opencl/vxm/sparse/1-count 400.624 (queue: 400.473 exec: 400.435) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.0948 (queue: 60.9729 exec: 60.9325) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.597661 (queue: 0.45849 exec: 0.456213) ms
+  - opencl/vxm/sparse/4-collect 657.732 (queue: 657.69 exec: 657.661) ms
+  - opencl/vxm/sparse/5-sort 0.091238 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3050.27 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 39
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 19 feed 20 13545 ms
+  - cl/vector_eadd_fdb_sp2dn 696.807 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3215.89 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 12848.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.874083 (queue: 0.820103 exec: 0.695215) ms
+  - opencl/vxm/sparse/1-count 450.21 (queue: 450.154 exec: 450.128) ms
+  - opencl/vxm/sparse/2-copy_prods_count 65.8506 (queue: 65.7772 exec: 65.7293) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.929897 (queue: 0.868174 exec: 0.785032) ms
+  - opencl/vxm/sparse/4-collect 581.057 (queue: 581.02 exec: 581.002) ms
+  - opencl/vxm/sparse/5-sort 0.076288 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3215.89 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 56
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 20 feed 22 14482.2 ms
+  - cl/vector_eadd_fdb_sp2dn 685.107 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3094.78 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13797 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.872738 (queue: 0.808809 exec: 0.704453) ms
+  - opencl/vxm/sparse/1-count 395.332 (queue: 395.268 exec: 395.246) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.282 (queue: 61.2203 exec: 61.1793) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.709743 (queue: 0.651732 exec: 0.632916) ms
+  - opencl/vxm/sparse/4-collect 651.541 (queue: 651.469 exec: 651.442) ms
+  - opencl/vxm/sparse/5-sort 0.088998 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3094.79 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 54
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 21 feed 16 14607.1 ms
+  - cl/vector_eadd_fdb_sp2dn 714.125 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3350.86 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13892.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.10844 (queue: 0.95475 exec: 0.792454) ms
+  - opencl/vxm/sparse/1-count 458.167 (queue: 458.029 exec: 457.985) ms
+  - opencl/vxm/sparse/2-copy_prods_count 63.9686 (queue: 63.7811 exec: 63.7391) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.81255 (queue: 0.744851 exec: 0.694471) ms
+  - opencl/vxm/sparse/4-collect 622.631 (queue: 622.493 exec: 622.475) ms
+  - opencl/vxm/sparse/5-sort 0.113215 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3350.86 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 40
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 22 feed 14 14027.4 ms
+  - cl/vector_eadd_fdb_sp2dn 685.952 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3122.64 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13341.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.888564 (queue: 0.818195 exec: 0.773096) ms
+  - opencl/vxm/sparse/1-count 400.918 (queue: 400.855 exec: 400.821) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3024 (queue: 61.1639 exec: 61.1262) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.958811 (queue: 0.809591 exec: 0.777911) ms
+  - opencl/vxm/sparse/4-collect 679.831 (queue: 679.783 exec: 679.751) ms
+  - opencl/vxm/sparse/5-sort 0.133038 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3122.65 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 38
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 23 feed 22 13525 ms
+  - cl/vector_eadd_fdb_sp2dn 784.123 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3041.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 12740.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.947967 (queue: 0.828995 exec: 0.770013) ms
+  - opencl/vxm/sparse/1-count 397.221 (queue: 397.093 exec: 397.092) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.4566 (queue: 61.306 exec: 61.2592) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.998292 (queue: 0.843044 exec: 0.803117) ms
+  - opencl/vxm/sparse/4-collect 712.894 (queue: 712.732 exec: 712.676) ms
+  - opencl/vxm/sparse/5-sort 0.098131 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3041.3 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 55
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 24 feed 23 14870.1 ms
+  - cl/vector_eadd_fdb_sp2dn 671.83 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3174.59 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 14198.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.754511 (queue: 0.72875 exec: 0.692369) ms
+  - opencl/vxm/sparse/1-count 499.711 (queue: 499.568 exec: 499.535) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.9473 (queue: 61.814 exec: 61.8097) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.805625 (queue: 0.746489 exec: 0.706525) ms
+  - opencl/vxm/sparse/4-collect 635.498 (queue: 635.458 exec: 635.428) ms
+  - opencl/vxm/sparse/5-sort 0.093933 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3174.6 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 58
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 25 feed 26 14719.5 ms
+  - cl/vector_eadd_fdb_sp2dn 760.739 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2997.31 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13958.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.978015 (queue: 0.828301 exec: 0.763384) ms
+  - opencl/vxm/sparse/1-count 453.935 (queue: 453.891 exec: 453.842) ms
+  - opencl/vxm/sparse/2-copy_prods_count 73.0006 (queue: 72.9429 exec: 72.8827) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.930924 (queue: 0.770182 exec: 0.718069) ms
+  - opencl/vxm/sparse/4-collect 611.344 (queue: 611.299 exec: 611.26) ms
+  - opencl/vxm/sparse/5-sort 0.088764 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2997.31 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 74
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4257 target=4258 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000042880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 26 feed 35 20556 ms
+  - cl/vector_eadd_fdb_sp2dn 650.308 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3006.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19905.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.07704 (queue: 1.00781 exec: 0.970459) ms
+  - opencl/vxm/sparse/1-count 502.467 (queue: 502.411 exec: 502.409) ms
+  - opencl/vxm/sparse/2-copy_prods_count 70.9252 (queue: 70.8716 exec: 70.8675) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.718584 (queue: 0.695709 exec: 0.645263) ms
+  - opencl/vxm/sparse/4-collect 681.448 (queue: 681.368 exec: 681.366) ms
+  - opencl/vxm/sparse/5-sort 0.093507 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3006.11 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 84
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4489 target=4490 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000046280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 27 feed 33 21060.1 ms
+  - cl/vector_eadd_fdb_sp2dn 668.536 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3005.79 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20391.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.766264 (queue: 0.73722 exec: 0.708691) ms
+  - opencl/vxm/sparse/1-count 469.665 (queue: 469.547 exec: 469.524) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.2999 (queue: 61.1454 exec: 61.1121) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.977996 (queue: 0.83809 exec: 0.834116) ms
+  - opencl/vxm/sparse/4-collect 603.61 (queue: 603.469 exec: 603.425) ms
+  - opencl/vxm/sparse/5-sort 0.098243 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3005.79 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 89
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4721 target=4722 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000049c80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 28 feed 31 21645.4 ms
+  - cl/vector_eadd_fdb_sp2dn 673.444 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3198.44 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20971.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.649491 (queue: 0.623217 exec: 0.620673) ms
+  - opencl/vxm/sparse/1-count 482.827 (queue: 482.745 exec: 482.743) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.4581 (queue: 61.4343 exec: 61.4245) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.780714 (queue: 0.7236 exec: 0.653347) ms
+  - opencl/vxm/sparse/4-collect 670.078 (queue: 670.046 exec: 670.042) ms
+  - opencl/vxm/sparse/5-sort 0.071171 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3198.44 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 74
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=4953 target=4954 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000004d680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 29 feed 30 21127.3 ms
+  - cl/vector_eadd_fdb_sp2dn 663.966 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3086.72 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20463.2 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.759951 (queue: 0.742971 exec: 0.677896) ms
+  - opencl/vxm/sparse/1-count 449.03 (queue: 448.989 exec: 448.676) ms
+  - opencl/vxm/sparse/2-copy_prods_count 70.9829 (queue: 70.9324 exec: 70.8807) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.666579 (queue: 0.646428 exec: 0.641291) ms
+  - opencl/vxm/sparse/4-collect 648.42 (queue: 648.383 exec: 648.378) ms
+  - opencl/vxm/sparse/5-sort 0.063925 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3086.73 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 80
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5185 target=5186 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000051080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 30 feed 34 20951.3 ms
+  - cl/vector_eadd_fdb_sp2dn 704.284 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2972.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20247 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.822489 (queue: 0.753346 exec: 0.628728) ms
+  - opencl/vxm/sparse/1-count 487.372 (queue: 487.282 exec: 487.255) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.0705 (queue: 62.0041 exec: 62) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.761111 (queue: 0.701039 exec: 0.651399) ms
+  - opencl/vxm/sparse/4-collect 610.439 (queue: 610.272 exec: 610.248) ms
+  - opencl/vxm/sparse/5-sort 0.085686 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2972.4 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 85
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5417 target=5418 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000054a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 31 feed 37 21459.6 ms
+  - cl/vector_eadd_fdb_sp2dn 694.683 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3015.39 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20764.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.935498 (queue: 0.86727 exec: 0.840771) ms
+  - opencl/vxm/sparse/1-count 467.469 (queue: 467.394 exec: 467.338) ms
+  - opencl/vxm/sparse/2-copy_prods_count 73.6776 (queue: 73.5278 exec: 73.5134) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.694494 (queue: 0.673574 exec: 0.631711) ms
+  - opencl/vxm/sparse/4-collect 618.706 (queue: 618.53 exec: 618.503) ms
+  - opencl/vxm/sparse/5-sort 0.087693 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3015.39 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 94
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5649 target=5650 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000058480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 32 feed 36 22405.5 ms
+  - cl/vector_eadd_fdb_sp2dn 728.156 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3028.77 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 21677.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.855696 (queue: 0.782049 exec: 0.746875) ms
+  - opencl/vxm/sparse/1-count 467.886 (queue: 467.787 exec: 467.771) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.1968 (queue: 61.1265 exec: 61.0804) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.823367 (queue: 0.763899 exec: 0.724915) ms
+  - opencl/vxm/sparse/4-collect 709.571 (queue: 709.492 exec: 709.479) ms
+  - opencl/vxm/sparse/5-sort 0.093093 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3028.77 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 88
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=5881 target=5882 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000005be80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 33 feed 38 22126.6 ms
+  - cl/vector_eadd_fdb_sp2dn 711.044 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2934.36 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 21415.5 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.943179 (queue: 0.8762 exec: 0.681433) ms
+  - opencl/vxm/sparse/1-count 448.471 (queue: 448.439 exec: 448.409) ms
+  - opencl/vxm/sparse/2-copy_prods_count 72.6341 (queue: 72.5428 exec: 72.5403) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.672668 (queue: 0.641179 exec: 0.602607) ms
+  - opencl/vxm/sparse/4-collect 878.247 (queue: 878.168 exec: 878.163) ms
+  - opencl/vxm/sparse/5-sort 0.080002 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2934.36 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 94
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=6113 target=6114 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000005f880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 34 feed 42 21541.5 ms
+  - cl/vector_eadd_fdb_sp2dn 706.531 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2922.83 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20834.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.776077 (queue: 0.584393 exec: 0.545001) ms
+  - opencl/vxm/sparse/1-count 455.982 (queue: 455.834 exec: 455.775) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.1554 (queue: 71.0761 exec: 71.0616) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.581209 (queue: 0.552427 exec: 0.549152) ms
+  - opencl/vxm/sparse/4-collect 665.255 (queue: 665.051 exec: 665.008) ms
+  - opencl/vxm/sparse/5-sort 0.115594 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2922.83 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 102
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=6345 target=6346 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000063280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 35 feed 43 23379.8 ms
+  - cl/vector_eadd_fdb_sp2dn 712.526 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2921.82 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 22667.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.895604 (queue: 0.827529 exec: 0.793027) ms
+  - opencl/vxm/sparse/1-count 484.254 (queue: 484.17 exec: 484.165) ms
+  - opencl/vxm/sparse/2-copy_prods_count 64.0629 (queue: 63.9742 exec: 63.9653) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.721406 (queue: 0.660981 exec: 0.61493) ms
+  - opencl/vxm/sparse/4-collect 714.735 (queue: 714.655 exec: 714.633) ms
+  - opencl/vxm/sparse/5-sort 0.090463 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2921.82 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 103
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=6577 target=6578 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000066c80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 36 feed 40 23468.6 ms
+  - cl/vector_eadd_fdb_sp2dn 699.847 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2993.64 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 22768.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.05216 (queue: 0.879407 exec: 0.832352) ms
+  - opencl/vxm/sparse/1-count 452.406 (queue: 452.33 exec: 452.3) ms
+  - opencl/vxm/sparse/2-copy_prods_count 68.3585 (queue: 68.282 exec: 68.2665) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.789739 (queue: 0.720025 exec: 0.689057) ms
+  - opencl/vxm/sparse/4-collect 698.564 (queue: 698.485 exec: 698.483) ms
+  - opencl/vxm/sparse/5-sort 0.100393 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2993.64 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 97
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=6809 target=6810 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000006a680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 37 feed 34 21822.2 ms
+  - cl/vector_eadd_fdb_sp2dn 692.737 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2906.78 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 21129.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.972081 (queue: 0.90466 exec: 0.876627) ms
+  - opencl/vxm/sparse/1-count 540.585 (queue: 540.503 exec: 540.5) ms
+  - opencl/vxm/sparse/2-copy_prods_count 80.5124 (queue: 80.4299 exec: 80.4265) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.978383 (queue: 0.946052 exec: 0.941699) ms
+  - opencl/vxm/sparse/4-collect 798.827 (queue: 798.746 exec: 798.742) ms
+  - opencl/vxm/sparse/5-sort 0.100147 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2906.78 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 81
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=7041 target=7042 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000006e080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 38 feed 33 20999.6 ms
+  - cl/vector_eadd_fdb_sp2dn 690.097 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3060.2 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20309.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.694763 (queue: 0.626017 exec: 0.570626) ms
+  - opencl/vxm/sparse/1-count 469.626 (queue: 469.585 exec: 469.57) ms
+  - opencl/vxm/sparse/2-copy_prods_count 69.7922 (queue: 69.6958 exec: 69.6917) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.529489 (queue: 0.514328 exec: 0.511667) ms
+  - opencl/vxm/sparse/4-collect 621.33 (queue: 621.303 exec: 621.3) ms
+  - opencl/vxm/sparse/5-sort 0.073274 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3060.2 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 75
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=7273 target=7274 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000071a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 39 feed 32 20862.2 ms
+  - cl/vector_eadd_fdb_sp2dn 700.724 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3149.85 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20161.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.771128 (queue: 0.753738 exec: 0.696842) ms
+  - opencl/vxm/sparse/1-count 498.148 (queue: 498.081 exec: 498.027) ms
+  - opencl/vxm/sparse/2-copy_prods_count 64.5585 (queue: 64.4792 exec: 64.4579) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.842407 (queue: 0.782845 exec: 0.730331) ms
+  - opencl/vxm/sparse/4-collect 628.58 (queue: 628.501 exec: 628.49) ms
+  - opencl/vxm/sparse/5-sort 0.088224 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3149.86 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 83
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=7505 target=7506 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000075480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 40 feed 38 21953.5 ms
+  - cl/vector_eadd_fdb_sp2dn 822.612 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3291.15 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 21130.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.600626 (queue: 0.515578 exec: 0.513847) ms
+  - opencl/vxm/sparse/1-count 437.482 (queue: 437.441 exec: 437.44) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.8584 (queue: 71.6994 exec: 71.6954) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.18696 (queue: 1.05361 exec: 1.04925) ms
+  - opencl/vxm/sparse/4-collect 637.839 (queue: 637.8 exec: 637.797) ms
+  - opencl/vxm/sparse/5-sort 0.100506 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3291.16 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 96
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=7737 target=7738 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000078e80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 41 feed 38 21679 ms
+  - cl/vector_eadd_fdb_sp2dn 697.715 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2965.03 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20981.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.604531 (queue: 0.548315 exec: 0.544261) ms
+  - opencl/vxm/sparse/1-count 489.878 (queue: 489.837 exec: 489.83) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.6888 (queue: 71.5505 exec: 71.5466) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.933439 (queue: 0.864945 exec: 0.860014) ms
+  - opencl/vxm/sparse/4-collect 700.599 (queue: 700.509 exec: 700.504) ms
+  - opencl/vxm/sparse/5-sort 0.085805 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2965.04 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 82
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=7969 target=7970 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000007c880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 42 feed 26 21431.2 ms
+  - cl/vector_eadd_fdb_sp2dn 718.878 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3050.65 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20712.2 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.667994 (queue: 0.653544 exec: 0.64998) ms
+  - opencl/vxm/sparse/1-count 460.823 (queue: 460.667 exec: 460.664) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.5594 (queue: 61.4062 exec: 61.3709) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.973195 (queue: 0.821343 exec: 0.769627) ms
+  - opencl/vxm/sparse/4-collect 680.862 (queue: 680.693 exec: 680.665) ms
+  - opencl/vxm/sparse/5-sort 0.091523 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3050.66 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 70
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=8201 target=8202 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000080280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 43 feed 25 20391.4 ms
+  - cl/vector_eadd_fdb_sp2dn 630.741 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2963.63 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19760.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.967054 (queue: 0.818076 exec: 0.778432) ms
+  - opencl/vxm/sparse/1-count 433.203 (queue: 433.168 exec: 433.141) ms
+  - opencl/vxm/sparse/2-copy_prods_count 69.9206 (queue: 69.8194 exec: 69.8158) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.682703 (queue: 0.650001 exec: 0.643295) ms
+  - opencl/vxm/sparse/4-collect 678.941 (queue: 678.862 exec: 678.859) ms
+  - opencl/vxm/sparse/5-sort 0.090925 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2963.64 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 66
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=8433 target=8434 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000083c80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 44 feed 29 19953 ms
+  - cl/vector_eadd_fdb_sp2dn 672.305 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2968.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19280.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.694594 (queue: 0.672279 exec: 0.628259) ms
+  - opencl/vxm/sparse/1-count 488.617 (queue: 488.548 exec: 488.547) ms
+  - opencl/vxm/sparse/2-copy_prods_count 75.148 (queue: 75.1053 exec: 75.0828) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.665473 (queue: 0.63016 exec: 0.627167) ms
+  - opencl/vxm/sparse/4-collect 769.316 (queue: 769.197 exec: 769.194) ms
+  - opencl/vxm/sparse/5-sort 0.110032 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2968.7 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 71
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=8665 target=8666 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000087680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 45 feed 28 20919.7 ms
+  - cl/vector_eadd_fdb_sp2dn 655.749 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3121.91 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20263.9 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.829543 (queue: 0.675576 exec: 0.634361) ms
+  - opencl/vxm/sparse/1-count 480.506 (queue: 480.415 exec: 480.351) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.0249 (queue: 61.8293 exec: 61.8033) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.980101 (queue: 0.821009 exec: 0.779403) ms
+  - opencl/vxm/sparse/4-collect 649.103 (queue: 648.99 exec: 648.986) ms
+  - opencl/vxm/sparse/5-sort 0.092106 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3121.91 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 74
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=8897 target=8898 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000008b080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 46 feed 34 21196.2 ms
+  - cl/vector_eadd_fdb_sp2dn 689.288 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2949.34 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20506.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.768344 (queue: 0.707081 exec: 0.704498) ms
+  - opencl/vxm/sparse/1-count 476.709 (queue: 476.624 exec: 476.597) ms
+  - opencl/vxm/sparse/2-copy_prods_count 65.2541 (queue: 65.1832 exec: 65.1789) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.698172 (queue: 0.644396 exec: 0.604138) ms
+  - opencl/vxm/sparse/4-collect 642.524 (queue: 642.449 exec: 642.425) ms
+  - opencl/vxm/sparse/5-sort 0.079227 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2949.34 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 82
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=9129 target=9130 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000008ea80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 47 feed 28 21616.7 ms
+  - cl/vector_eadd_fdb_sp2dn 695.301 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3021.88 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20921.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.06725 (queue: 0.895688 exec: 0.809482) ms
+  - opencl/vxm/sparse/1-count 493.651 (queue: 493.455 exec: 493.449) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.0237 (queue: 61.8112 exec: 61.7995) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.999993 (queue: 0.803317 exec: 0.765646) ms
+  - opencl/vxm/sparse/4-collect 668.947 (queue: 668.905 exec: 668.898) ms
+  - opencl/vxm/sparse/5-sort 0.095816 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3021.88 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 75
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=9361 target=9362 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000092480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 48 feed 34 21727.4 ms
+  - cl/vector_eadd_fdb_sp2dn 704.459 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3021.89 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 21022.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.960668 (queue: 0.818217 exec: 0.776909) ms
+  - opencl/vxm/sparse/1-count 414.757 (queue: 414.665 exec: 414.643) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.5188 (queue: 71.4281 exec: 71.4017) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.637895 (queue: 0.613012 exec: 0.60683) ms
+  - opencl/vxm/sparse/4-collect 664.153 (queue: 663.979 exec: 663.975) ms
+  - opencl/vxm/sparse/5-sort 0.089561 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3021.89 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 92
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=9593 target=9594 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000095e80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 49 feed 39 21514.4 ms
+  - cl/vector_eadd_fdb_sp2dn 700.95 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2887.98 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20813.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.841311 (queue: 0.812026 exec: 0.808679) ms
+  - opencl/vxm/sparse/1-count 435.142 (queue: 435.028 exec: 435.027) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.7907 (queue: 62.6354 exec: 62.6109) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.95335 (queue: 0.812223 exec: 0.774237) ms
+  - opencl/vxm/sparse/4-collect 692.496 (queue: 692.457 exec: 692.439) ms
+  - opencl/vxm/sparse/5-sort 0.089212 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2887.98 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 106
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=9825 target=9826 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000099880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 50 feed 46 23650.3 ms
+  - cl/vector_eadd_fdb_sp2dn 849.495 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3148.78 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 22800.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.783252 (queue: 0.720457 exec: 0.684506) ms
+  - opencl/vxm/sparse/1-count 487.888 (queue: 487.862 exec: 487.828) ms
+  - opencl/vxm/sparse/2-copy_prods_count 63.8386 (queue: 63.7618 exec: 63.7205) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.729804 (queue: 0.654507 exec: 0.603327) ms
+  - opencl/vxm/sparse/4-collect 639.057 (queue: 638.982 exec: 638.98) ms
+  - opencl/vxm/sparse/5-sort 0.079228 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3148.79 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 107
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=10057 target=10058 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x000000000009d280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 51 feed 42 24307 ms
+  - cl/vector_eadd_fdb_sp2dn 706.486 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3084.35 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23600.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.06642 (queue: 1.03651 exec: 1.03475) ms
+  - opencl/vxm/sparse/1-count 585.869 (queue: 585.805 exec: 585.801) ms
+  - opencl/vxm/sparse/2-copy_prods_count 72.2889 (queue: 72.1943 exec: 72.19) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.808138 (queue: 0.778946 exec: 0.767222) ms
+  - opencl/vxm/sparse/4-collect 724.567 (queue: 724.486 exec: 724.482) ms
+  - opencl/vxm/sparse/5-sort 0.0974 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3084.36 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 106
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=10289 target=10290 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000a0c80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 52 feed 51 23146 ms
+  - cl/vector_eadd_fdb_sp2dn 722.537 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2930.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 22423.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.516584 (queue: 0.499872 exec: 0.498139) ms
+  - opencl/vxm/sparse/1-count 489.51 (queue: 489.476 exec: 489.475) ms
+  - opencl/vxm/sparse/2-copy_prods_count 73.3624 (queue: 73.3336 exec: 73.33) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.525824 (queue: 0.508912 exec: 0.50577) ms
+  - opencl/vxm/sparse/4-collect 643.124 (queue: 643.098 exec: 643.095) ms
+  - opencl/vxm/sparse/5-sort 0.091006 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2930.11 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 121
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=10521 target=10522 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000a4680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 53 feed 46 24769.4 ms
+  - cl/vector_eadd_fdb_sp2dn 727.922 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2972.78 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 24041.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.637304 (queue: 0.495904 exec: 0.493818) ms
+  - opencl/vxm/sparse/1-count 538.939 (queue: 538.836 exec: 538.81) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.4992 (queue: 61.3655 exec: 61.3293) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.679134 (queue: 0.562303 exec: 0.518506) ms
+  - opencl/vxm/sparse/4-collect 669.521 (queue: 669.479 exec: 669.477) ms
+  - opencl/vxm/sparse/5-sort 0.115457 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2972.78 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 118
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=10753 target=10754 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000a8080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 54 feed 50 24720.2 ms
+  - cl/vector_eadd_fdb_sp2dn 750.732 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3017.57 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23969.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.708938 (queue: 0.554637 exec: 0.508065) ms
+  - opencl/vxm/sparse/1-count 462.466 (queue: 462.424 exec: 462.393) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.5248 (queue: 71.4714 exec: 71.4409) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.921398 (queue: 0.889165 exec: 0.883922) ms
+  - opencl/vxm/sparse/4-collect 748.359 (queue: 748.322 exec: 748.319) ms
+  - opencl/vxm/sparse/5-sort 0.088557 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3017.58 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 125
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=10985 target=10986 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000aba80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 55 feed 54 24932.9 ms
+  - cl/vector_eadd_fdb_sp2dn 739.658 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2974.91 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 24193.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.85733 (queue: 0.730626 exec: 0.72874) ms
+  - opencl/vxm/sparse/1-count 480.889 (queue: 480.823 exec: 480.822) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.521 (queue: 61.5007 exec: 61.4649) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.781181 (queue: 0.731327 exec: 0.71699) ms
+  - opencl/vxm/sparse/4-collect 717.501 (queue: 717.428 exec: 717.402) ms
+  - opencl/vxm/sparse/5-sort 0.08812 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2974.91 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 137
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=11217 target=11218 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000af480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 56 feed 59 37561.5 ms
+  - cl/vector_eadd_fdb_sp2dn 783.794 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3203.46 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 36777.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.35698 (queue: 1.22598 exec: 1.1717) ms
+  - opencl/vxm/sparse/1-count 506.035 (queue: 505.879 exec: 505.873) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.5058 (queue: 61.3464 exec: 61.267) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.983625 (queue: 0.822854 exec: 0.819018) ms
+  - opencl/vxm/sparse/4-collect 775.11 (queue: 774.924 exec: 774.882) ms
+  - opencl/vxm/sparse/5-sort 0.090615 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3203.46 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 147
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=11449 target=11450 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000b2e80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 57 feed 42 38266.4 ms
+  - cl/vector_eadd_fdb_sp2dn 701.468 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3212.97 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 37564.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.88281 (queue: 0.746444 exec: 0.690013) ms
+  - opencl/vxm/sparse/1-count 528.493 (queue: 528.46 exec: 528.424) ms
+  - opencl/vxm/sparse/2-copy_prods_count 71.0627 (queue: 70.9134 exec: 70.8601) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.0392 (queue: 0.869228 exec: 0.825268) ms
+  - opencl/vxm/sparse/4-collect 702.785 (queue: 702.713 exec: 702.695) ms
+  - opencl/vxm/sparse/5-sort 0.07532 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3212.97 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 106
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=11681 target=11682 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000b6880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 58 feed 42 23502.8 ms
+  - cl/vector_eadd_fdb_sp2dn 742.134 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2965.33 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 22760.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.988507 (queue: 0.836991 exec: 0.800292) ms
+  - opencl/vxm/sparse/1-count 523.008 (queue: 522.834 exec: 522.758) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3066 (queue: 61.1142 exec: 61.0832) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.994504 (queue: 0.798879 exec: 0.759891) ms
+  - opencl/vxm/sparse/4-collect 688.649 (queue: 688.57 exec: 688.484) ms
+  - opencl/vxm/sparse/5-sort 0.100432 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2965.34 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 114
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=11913 target=11914 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000ba280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 59 feed 52 23973.5 ms
+  - cl/vector_eadd_fdb_sp2dn 745.469 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3068.13 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23227.9 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.947682 (queue: 0.865077 exec: 0.720815) ms
+  - opencl/vxm/sparse/1-count 461.348 (queue: 461.195 exec: 461.176) ms
+  - opencl/vxm/sparse/2-copy_prods_count 63.3979 (queue: 63.3316 exec: 63.2751) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.895113 (queue: 0.814098 exec: 0.780196) ms
+  - opencl/vxm/sparse/4-collect 726.392 (queue: 726.318 exec: 726.316) ms
+  - opencl/vxm/sparse/5-sort 0.100667 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3068.13 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 131
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=12145 target=12146 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000bdc80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 60 feed 53 36218.8 ms
+  - cl/vector_eadd_fdb_sp2dn 762.872 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3202.12 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 35455.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.909794 (queue: 0.842658 exec: 0.840393) ms
+  - opencl/vxm/sparse/1-count 460.275 (queue: 460.196 exec: 460.139) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3594 (queue: 61.2879 exec: 61.2718) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.795342 (queue: 0.737689 exec: 0.677466) ms
+  - opencl/vxm/sparse/4-collect 713.912 (queue: 713.803 exec: 713.8) ms
+  - opencl/vxm/sparse/5-sort 0.10509 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3202.12 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 129
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=12377 target=12378 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000c1680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 61 feed 47 35403.8 ms
+  - cl/vector_eadd_fdb_sp2dn 717.944 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3114.17 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 34685.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.758863 (queue: 0.690446 exec: 0.658338) ms
+  - opencl/vxm/sparse/1-count 466.973 (queue: 466.877 exec: 466.829) ms
+  - opencl/vxm/sparse/2-copy_prods_count 69.7338 (queue: 69.6608 exec: 69.6468) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.745081 (queue: 0.665539 exec: 0.637474) ms
+  - opencl/vxm/sparse/4-collect 755.458 (queue: 755.384 exec: 755.375) ms
+  - opencl/vxm/sparse/5-sort 0.100687 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3114.17 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 121
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=12609 target=12610 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000c5080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 62 feed 48 24165.2 ms
+  - cl/vector_eadd_fdb_sp2dn 696.097 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3011.37 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23469 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.844418 (queue: 0.713367 exec: 0.711457) ms
+  - opencl/vxm/sparse/1-count 515.18 (queue: 514.983 exec: 514.98) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.4059 (queue: 61.2018 exec: 61.1722) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.999933 (queue: 0.801871 exec: 0.767896) ms
+  - opencl/vxm/sparse/4-collect 715.205 (queue: 715.134 exec: 715.071) ms
+  - opencl/vxm/sparse/5-sort 0.099865 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3011.37 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 118
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=12841 target=12842 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000c8a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 63 feed 43 24237.4 ms
+  - cl/vector_eadd_fdb_sp2dn 735.495 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3109.28 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23501.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.02139 (queue: 0.835676 exec: 0.83387) ms
+  - opencl/vxm/sparse/1-count 507.022 (queue: 506.828 exec: 506.825) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.2752 (queue: 61.0614 exec: 61.057) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.00188 (queue: 0.805194 exec: 0.766417) ms
+  - opencl/vxm/sparse/4-collect 719.294 (queue: 719.074 exec: 719.014) ms
+  - opencl/vxm/sparse/5-sort 0.119906 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3109.28 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 107
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=13073 target=13074 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000cc480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 64 feed 42 23659.1 ms
+  - cl/vector_eadd_fdb_sp2dn 673.534 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2944.03 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 22985.5 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.970941 (queue: 0.904841 exec: 0.864151) ms
+  - opencl/vxm/sparse/1-count 472.339 (queue: 472.266 exec: 472.264) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.2249 (queue: 61.1539 exec: 61.1454) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.84806 (queue: 0.774864 exec: 0.77086) ms
+  - opencl/vxm/sparse/4-collect 701.864 (queue: 701.785 exec: 701.781) ms
+  - opencl/vxm/sparse/5-sort 0.102934 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2944.03 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 106
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=13305 target=13306 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000cfe80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 65 feed 43 24181 ms
+  - cl/vector_eadd_fdb_sp2dn 701.472 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3054.28 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23479.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.800858 (queue: 0.739387 exec: 0.63873) ms
+  - opencl/vxm/sparse/1-count 516.843 (queue: 516.713 exec: 516.681) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.8727 (queue: 61.7516 exec: 61.7298) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.899959 (queue: 0.75213 exec: 0.710567) ms
+  - opencl/vxm/sparse/4-collect 692.553 (queue: 692.4 exec: 692.372) ms
+  - opencl/vxm/sparse/5-sort 0.090313 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3054.28 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 108
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=13537 target=13538 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000d3880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 66 feed 47 24189.6 ms
+  - cl/vector_eadd_fdb_sp2dn 749.231 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3003.75 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23440.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.610839 (queue: 0.580018 exec: 0.577228) ms
+  - opencl/vxm/sparse/1-count 506.471 (queue: 506.394 exec: 506.393) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3565 (queue: 61.3344 exec: 61.3096) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.705097 (queue: 0.649651 exec: 0.60859) ms
+  - opencl/vxm/sparse/4-collect 744.741 (queue: 744.669 exec: 744.645) ms
+  - opencl/vxm/sparse/5-sort 0.087461 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3003.76 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 122
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=13769 target=13770 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000d7280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 67 feed 64 24773.3 ms
+  - cl/vector_eadd_fdb_sp2dn 762.773 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3021.04 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 24010.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.792215 (queue: 0.724739 exec: 0.689544) ms
+  - opencl/vxm/sparse/1-count 583.72 (queue: 583.644 exec: 583.633) ms
+  - opencl/vxm/sparse/2-copy_prods_count 80.5119 (queue: 80.4276 exec: 80.4235) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.929867 (queue: 0.84931 exec: 0.80841) ms
+  - opencl/vxm/sparse/4-collect 791.2 (queue: 791.123 exec: 791.071) ms
+  - opencl/vxm/sparse/5-sort 0.074008 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3021.04 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 158
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=14001 target=14002 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000dac80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 68 feed 60 38975.3 ms
+  - cl/vector_eadd_fdb_sp2dn 767.056 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3240.66 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 38208.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.02495 (queue: 0.954289 exec: 0.921336) ms
+  - opencl/vxm/sparse/1-count 556.965 (queue: 556.891 exec: 556.843) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3023 (queue: 61.2306 exec: 61.2253) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.872133 (queue: 0.807565 exec: 0.781183) ms
+  - opencl/vxm/sparse/4-collect 747.388 (queue: 747.311 exec: 747.307) ms
+  - opencl/vxm/sparse/5-sort 0.081665 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3240.67 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 151
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=14233 target=14234 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000de680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 69 feed 50 37635 ms
+  - cl/vector_eadd_fdb_sp2dn 746.282 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3136.66 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 36888.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.877183 (queue: 0.80801 exec: 0.703826) ms
+  - opencl/vxm/sparse/1-count 562.141 (queue: 562.067 exec: 562.042) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.1872 (queue: 61.1214 exec: 61.1037) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.795597 (queue: 0.740894 exec: 0.677287) ms
+  - opencl/vxm/sparse/4-collect 744.051 (queue: 743.888 exec: 743.863) ms
+  - opencl/vxm/sparse/5-sort 0.060382 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3136.66 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 128
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=14465 target=14466 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000e2080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1792 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 70 feed 55 24345.2 ms
+  - cl/vector_eadd_fdb_sp2dn 723.681 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2885.34 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 23621.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.04554 (queue: 0.89719 exec: 0.797163) ms
+  - opencl/vxm/sparse/1-count 470.385 (queue: 470.3 exec: 470.271) ms
+  - opencl/vxm/sparse/2-copy_prods_count 67.6419 (queue: 67.5519 exec: 67.5315) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.591466 (queue: 0.570938 exec: 0.566398) ms
+  - opencl/vxm/sparse/4-collect 696.714 (queue: 696.637 exec: 696.634) ms
+  - opencl/vxm/sparse/5-sort 0.087265 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2885.34 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 141
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=14697 target=14698 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000e5a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 71 feed 57 37020.9 ms
+  - cl/vector_eadd_fdb_sp2dn 757.753 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3114.23 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 36263.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.58315 (queue: 0.524479 exec: 0.522415) ms
+  - opencl/vxm/sparse/1-count 516.895 (queue: 516.823 exec: 516.822) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.2404 (queue: 61.1694 exec: 61.1533) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.942507 (queue: 0.873924 exec: 0.841662) ms
+  - opencl/vxm/sparse/4-collect 693.337 (queue: 693.244 exec: 693.191) ms
+  - opencl/vxm/sparse/5-sort 0.136439 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3114.23 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 136
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=14929 target=14930 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000e9480
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=2176 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 72 feed 34 37069.2 ms
+  - cl/vector_eadd_fdb_sp2dn 673.083 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3096.98 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 36396 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.85462 (queue: 0.78451 exec: 0.78239) ms
+  - opencl/vxm/sparse/1-count 571.43 (queue: 571.328 exec: 571.306) ms
+  - opencl/vxm/sparse/2-copy_prods_count 82.1392 (queue: 82.0918 exec: 82.0887) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.86951 (queue: 0.851397 exec: 0.81427) ms
+  - opencl/vxm/sparse/4-collect 872.973 (queue: 872.902 exec: 872.855) ms
+  - opencl/vxm/sparse/5-sort 0.098831 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3096.98 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 83
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=15161 target=15162 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000ece80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 73 feed 28 21252.2 ms
+  - cl/vector_eadd_fdb_sp2dn 657.457 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2966.29 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20594.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.02515 (queue: 0.884804 exec: 0.828573) ms
+  - opencl/vxm/sparse/1-count 480.003 (queue: 479.906 exec: 479.862) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.013 (queue: 61.8469 exec: 61.8077) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.967135 (queue: 0.806049 exec: 0.801984) ms
+  - opencl/vxm/sparse/4-collect 628.048 (queue: 627.965 exec: 627.916) ms
+  - opencl/vxm/sparse/5-sort 0.088292 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2966.29 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 67
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=15393 target=15394 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000f0880
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 74 feed 26 20433.3 ms
+  - cl/vector_eadd_fdb_sp2dn 697.517 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3059.39 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19735.7 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.811305 (queue: 0.749669 exec: 0.721985) ms
+  - opencl/vxm/sparse/1-count 482.918 (queue: 482.821 exec: 482.819) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.3009 (queue: 61.2275 exec: 61.2013) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.793941 (queue: 0.71815 exec: 0.692729) ms
+  - opencl/vxm/sparse/4-collect 679.565 (queue: 679.486 exec: 679.438) ms
+  - opencl/vxm/sparse/5-sort 0.113112 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3059.39 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 65
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=15625 target=15626 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000f4280
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 75 feed 30 19599.9 ms
+  - cl/vector_eadd_fdb_sp2dn 678.527 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3061.96 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 18921.2 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.940451 (queue: 0.865193 exec: 0.832424) ms
+  - opencl/vxm/sparse/1-count 423.96 (queue: 423.897 exec: 423.841) ms
+  - opencl/vxm/sparse/2-copy_prods_count 66.0021 (queue: 65.9283 exec: 65.9136) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.891056 (queue: 0.828427 exec: 0.82436) ms
+  - opencl/vxm/sparse/4-collect 662.888 (queue: 662.815 exec: 662.81) ms
+  - opencl/vxm/sparse/5-sort 0.102624 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3061.96 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 78
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=15857 target=15858 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000f7c80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 76 feed 29 21256.9 ms
+  - cl/vector_eadd_fdb_sp2dn 706.52 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3004.77 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 20550.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.889051 (queue: 0.814506 exec: 0.784809) ms
+  - opencl/vxm/sparse/1-count 471.232 (queue: 471.154 exec: 471.115) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.9932 (queue: 61.9255 exec: 61.9216) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.741708 (queue: 0.680448 exec: 0.647554) ms
+  - opencl/vxm/sparse/4-collect 671.157 (queue: 671.089 exec: 671.084) ms
+  - opencl/vxm/sparse/5-sort 0.07518 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3004.77 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 70
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=16089 target=16090 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000fb680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 77 feed 27 20441.9 ms
+  - cl/vector_eadd_fdb_sp2dn 669.81 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3007.85 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19771.9 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.944533 (queue: 0.882866 exec: 0.85113) ms
+  - opencl/vxm/sparse/1-count 424.435 (queue: 424.369 exec: 424.36) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.5131 (queue: 61.4379 exec: 61.4313) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.911076 (queue: 0.844018 exec: 0.810937) ms
+  - opencl/vxm/sparse/4-collect 709.168 (queue: 709.088 exec: 709.042) ms
+  - opencl/vxm/sparse/5-sort 0.10874 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3007.85 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 71
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=16321 target=16322 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000ff080
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 78 feed 25 20343.4 ms
+  - cl/vector_eadd_fdb_sp2dn 652.853 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2981.52 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19690.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.832916 (queue: 0.762763 exec: 0.737008) ms
+  - opencl/vxm/sparse/1-count 458.997 (queue: 458.927 exec: 458.883) ms
+  - opencl/vxm/sparse/2-copy_prods_count 77.0203 (queue: 76.9565 exec: 76.9465) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.840122 (queue: 0.778499 exec: 0.73337) ms
+  - opencl/vxm/sparse/4-collect 629.646 (queue: 629.574 exec: 629.573) ms
+  - opencl/vxm/sparse/5-sort 0.085136 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2981.52 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 70
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=16553 target=16554 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000648c5ee78fc0 HEAD_ADDR=0x0000648c5ee2a4c0 CMPL_ADDR=0x0000648c5ee2a540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000102a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1408 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 79 feed 22 20351.9 ms
+  - cl/vector_eadd_fdb_sp2dn 728.333 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2934.61 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 19623.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.934901 (queue: 0.898828 exec: 0.896925) ms
+  - opencl/vxm/sparse/1-count 463.85 (queue: 463.68 exec: 463.676) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.0877 (queue: 61.931 exec: 61.8973) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.00204 (queue: 0.858998 exec: 0.801586) ms
+  - opencl/vxm/sparse/4-collect 670.304 (queue: 670.239 exec: 670.194) ms
+  - opencl/vxm/sparse/5-sort 0.078498 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2934.61 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 50
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 80 feed 14 14062.7 ms
+  - cl/vector_eadd_fdb_sp2dn 669.244 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3000.02 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13393.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.943063 (queue: 0.87977 exec: 0.877828) ms
+  - opencl/vxm/sparse/1-count 499.612 (queue: 499.495 exec: 499.492) ms
+  - opencl/vxm/sparse/2-copy_prods_count 74.0473 (queue: 73.8842 exec: 73.8797) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.06326 (queue: 0.902285 exec: 0.8565) ms
+  - opencl/vxm/sparse/4-collect 655.6 (queue: 655.567 exec: 655.565) ms
+  - opencl/vxm/sparse/5-sort 0.087763 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3000.02 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 31
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 81 feed 13 8166.67 ms
+  - cl/vector_eadd_fdb_sp2dn 614.838 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1890.61 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7551.75 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.910391 (queue: 0.789668 exec: 0.750358) ms
+  - opencl/vxm/sparse/1-count 404.415 (queue: 404.26 exec: 404.223) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.1238 (queue: 61.9715 exec: 61.9503) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 1.27091 (queue: 1.15237 exec: 1.11082) ms
+  - opencl/vxm/sparse/4-collect 637.661 (queue: 637.506 exec: 637.479) ms
+  - opencl/vxm/sparse/5-sort 0.089175 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1890.61 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 34
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 82 feed 17 13050.7 ms
+  - cl/vector_eadd_fdb_sp2dn 661.596 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3166.59 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 12389 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.619706 (queue: 0.581416 exec: 0.579105) ms
+  - opencl/vxm/sparse/1-count 396.549 (queue: 396.48 exec: 396.479) ms
+  - opencl/vxm/sparse/2-copy_prods_count 66.9198 (queue: 66.8852 exec: 66.8712) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.672357 (queue: 0.653057 exec: 0.648772) ms
+  - opencl/vxm/sparse/4-collect 656.692 (queue: 656.62 exec: 656.616) ms
+  - opencl/vxm/sparse/5-sort 0.095736 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3166.59 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 44
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 83 feed 23 13705.1 ms
+  - cl/vector_eadd_fdb_sp2dn 691.603 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3003.9 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13013.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.843131 (queue: 0.686161 exec: 0.632621) ms
+  - opencl/vxm/sparse/1-count 404.484 (queue: 404.384 exec: 404.357) ms
+  - opencl/vxm/sparse/2-copy_prods_count 68.3069 (queue: 68.2288 exec: 68.2247) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.846349 (queue: 0.783168 exec: 0.75248) ms
+  - opencl/vxm/sparse/4-collect 640.925 (queue: 640.764 exec: 640.759) ms
+  - opencl/vxm/sparse/5-sort 0.09548 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3003.91 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 59
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 84 feed 24 14571.4 ms
+  - cl/vector_eadd_fdb_sp2dn 644.937 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3203.71 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13926.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.758362 (queue: 0.739154 exec: 0.678066) ms
+  - opencl/vxm/sparse/1-count 418.246 (queue: 418.165 exec: 418.107) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.1546 (queue: 61.0866 exec: 61.0686) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.788889 (queue: 0.725796 exec: 0.688737) ms
+  - opencl/vxm/sparse/4-collect 670.533 (queue: 670.454 exec: 670.428) ms
+  - opencl/vxm/sparse/5-sort 0.092048 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3203.71 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 58
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 85 feed 18 14260.8 ms
+  - cl/vector_eadd_fdb_sp2dn 632.764 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3043.03 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13628 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.881224 (queue: 0.757477 exec: 0.722048) ms
+  - opencl/vxm/sparse/1-count 456.686 (queue: 456.62 exec: 456.596) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.7565 (queue: 61.6271 exec: 61.6043) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.851023 (queue: 0.678708 exec: 0.677148) ms
+  - opencl/vxm/sparse/4-collect 606.329 (queue: 606.284 exec: 606.252) ms
+  - opencl/vxm/sparse/5-sort 0.116618 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3043.04 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 40
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 86 feed 16 13713.7 ms
+  - cl/vector_eadd_fdb_sp2dn 642.768 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3243.61 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13070.8 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.945971 (queue: 0.851385 exec: 0.816992) ms
+  - opencl/vxm/sparse/1-count 412.338 (queue: 412.258 exec: 412.255) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.7742 (queue: 62.618 exec: 62.5883) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.943528 (queue: 0.796252 exec: 0.794725) ms
+  - opencl/vxm/sparse/4-collect 592.071 (queue: 591.929 exec: 591.882) ms
+  - opencl/vxm/sparse/5-sort 0.090942 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3243.62 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 40
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 87 feed 17 13811.6 ms
+  - cl/vector_eadd_fdb_sp2dn 676.009 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3035.1 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13135.5 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.830673 (queue: 0.769699 exec: 0.716363) ms
+  - opencl/vxm/sparse/1-count 446.305 (queue: 446.243 exec: 446.229) ms
+  - opencl/vxm/sparse/2-copy_prods_count 64.3282 (queue: 64.2517 exec: 64.2426) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.705878 (queue: 0.586924 exec: 0.549083) ms
+  - opencl/vxm/sparse/4-collect 611.282 (queue: 611.195 exec: 611.176) ms
+  - opencl/vxm/sparse/5-sort 0.101012 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3035.1 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 45
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 88 feed 14 14286.9 ms
+  - cl/vector_eadd_fdb_sp2dn 784.401 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 2997.64 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 13502.4 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.920334 (queue: 0.855655 exec: 0.828242) ms
+  - opencl/vxm/sparse/1-count 407.329 (queue: 407.256 exec: 407.207) ms
+  - opencl/vxm/sparse/2-copy_prods_count 68.9616 (queue: 68.8997 exec: 68.8808) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.940471 (queue: 0.867071 exec: 0.837574) ms
+  - opencl/vxm/sparse/4-collect 652.845 (queue: 652.768 exec: 652.713) ms
+  - opencl/vxm/sparse/5-sort 0.109447 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 2997.64 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 33
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_program_builder.cpp:78] Ok: found program 'prefix_sum' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=1024 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 89 feed 9 12691.2 ms
+  - cl/vector_eadd_fdb_sp2dn 677.83 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 3015.29 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 12013.3 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.738762 (queue: 0.685627 exec: 0.683484) ms
+  - opencl/vxm/sparse/1-count 463.685 (queue: 463.599 exec: 463.595) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.9661 (queue: 61.8952 exec: 61.887) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.890395 (queue: 0.820042 exec: 0.792305) ms
+  - opencl/vxm/sparse/4-collect 606.068 (queue: 605.989 exec: 605.945) ms
+  - opencl/vxm/sparse/5-sort 0.08707 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 3015.3 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 21
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 90 feed 8 7431.4 ms
+  - cl/vector_eadd_fdb_sp2dn 543.779 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1430.65 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 6887.36 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.854954 (queue: 0.792348 exec: 0.736304) ms
+  - opencl/vxm/sparse/1-count 385.709 (queue: 385.623 exec: 385.603) ms
+  - opencl/vxm/sparse/2-copy_prods_count 68.9568 (queue: 68.8825 exec: 68.8789) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.809755 (queue: 0.742811 exec: 0.701132) ms
+  - opencl/vxm/sparse/4-collect 626.646 (queue: 626.459 exec: 626.424) ms
+  - opencl/vxm/sparse/5-sort 0.093748 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1430.65 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 20
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 91 feed 9 7317.38 ms
+  - cl/vector_eadd_fdb_sp2dn 578.845 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1368.52 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 6738.43 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.916567 (queue: 0.846255 exec: 0.80676) ms
+  - opencl/vxm/sparse/1-count 416.856 (queue: 416.754 exec: 416.741) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.5715 (queue: 61.5162 exec: 61.4807) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.699923 (queue: 0.644297 exec: 0.642269) ms
+  - opencl/vxm/sparse/4-collect 586.674 (queue: 586.576 exec: 586.547) ms
+  - opencl/vxm/sparse/5-sort 0.167 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1368.52 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 20
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 92 feed 10 7614.75 ms
+  - cl/vector_eadd_fdb_sp2dn 564.399 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1462.68 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7050.26 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.897442 (queue: 0.833415 exec: 0.770545) ms
+  - opencl/vxm/sparse/1-count 384.868 (queue: 384.792 exec: 384.775) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.2933 (queue: 61.2223 exec: 61.2124) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.839178 (queue: 0.778887 exec: 0.701185) ms
+  - opencl/vxm/sparse/4-collect 612.844 (queue: 612.765 exec: 612.717) ms
+  - opencl/vxm/sparse/5-sort 0.091321 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1462.7 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 27
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 93 feed 11 8105.06 ms
+  - cl/vector_eadd_fdb_sp2dn 552.532 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1776.94 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 7552.43 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.821489 (queue: 0.750994 exec: 0.695769) ms
+  - opencl/vxm/sparse/1-count 480.111 (queue: 480.022 exec: 480.001) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.5262 (queue: 61.4446 exec: 61.4365) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.801809 (queue: 0.743344 exec: 0.712358) ms
+  - opencl/vxm/sparse/4-collect 616.9 (queue: 616.816 exec: 616.796) ms
+  - opencl/vxm/sparse/5-sort 0.113334 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1776.94 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 23
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 94 feed 5 7534.84 ms
+  - cl/vector_eadd_fdb_sp2dn 580.732 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 1474.05 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 6954 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.974351 (queue: 0.887239 exec: 0.847711) ms
+  - opencl/vxm/sparse/1-count 437.06 (queue: 436.994 exec: 436.933) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.6274 (queue: 61.5551 exec: 61.551) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.906102 (queue: 0.838363 exec: 0.806531) ms
+  - opencl/vxm/sparse/4-collect 567.45 (queue: 567.383 exec: 567.329) ms
+  - opencl/vxm/sparse/5-sort 0.102037 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 1474.05 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 12
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 95 feed 4 5860.85 ms
+  - cl/vector_eadd_fdb_sp2dn 595.398 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 995.998 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 5265.34 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.923178 (queue: 0.856286 exec: 0.825109) ms
+  - opencl/vxm/sparse/1-count 376.502 (queue: 376.423 exec: 376.416) ms
+  - opencl/vxm/sparse/2-copy_prods_count 69.6903 (queue: 69.6187 exec: 69.5834) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.88389 (queue: 0.813594 exec: 0.809314) ms
+  - opencl/vxm/sparse/4-collect 593.864 (queue: 593.786 exec: 593.783) ms
+  - opencl/vxm/sparse/5-sort 0.102517 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 996.002 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 10
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 96 feed 3 6007.45 ms
+  - cl/vector_eadd_fdb_sp2dn 601.75 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 971.039 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 5405.6 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.14933 (queue: 0.991579 exec: 0.818296) ms
+  - opencl/vxm/sparse/1-count 370.01 (queue: 369.833 exec: 369.787) ms
+  - opencl/vxm/sparse/2-copy_prods_count 61.5353 (queue: 61.3694 exec: 61.326) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.95652 (queue: 0.804543 exec: 0.797337) ms
+  - opencl/vxm/sparse/4-collect 660.091 (queue: 659.912 exec: 659.868) ms
+  - opencl/vxm/sparse/5-sort 0.097214 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 971.042 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 6
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 97 feed 3 4447.18 ms
+  - cl/vector_eadd_fdb_sp2dn 533.658 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 730.143 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 3913.46 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.02801 (queue: 0.858957 exec: 0.799573) ms
+  - opencl/vxm/sparse/1-count 367.217 (queue: 367.085 exec: 367.025) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.1456 (queue: 61.9925 exec: 61.9361) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.939131 (queue: 0.792587 exec: 0.789354) ms
+  - opencl/vxm/sparse/4-collect 601.949 (queue: 601.804 exec: 601.763) ms
+  - opencl/vxm/sparse/5-sort 0.06941 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 730.146 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 5
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 98 feed 1 4671.75 ms
+  - cl/vector_eadd_fdb_sp2dn 599.885 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 672.322 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 4071.78 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 1.11379 (queue: 0.863663 exec: 0.783644) ms
+  - opencl/vxm/sparse/1-count 412.006 (queue: 411.942 exec: 411.923) ms
+  - opencl/vxm/sparse/2-copy_prods_count 63.7744 (queue: 63.6946 exec: 63.677) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.682008 (queue: 0.664945 exec: 0.623301) ms
+  - opencl/vxm/sparse/4-collect 516.538 (queue: 516.522 exec: 516.519) ms
+  - opencl/vxm/sparse/5-sort 0.044068 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 672.324 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 3
+[cl_program_builder.cpp:78] Ok: found program 'sort_bitonic' in cache
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 99 feed 1 3832.57 ms
+  - cl/vector_eadd_fdb_sp2dn 588.705 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 585.264 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 3243.77 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.745564 (queue: 0.684675 exec: 0.648738) ms
+  - opencl/vxm/sparse/1-count 375.408 (queue: 375.346 exec: 375.321) ms
+  - opencl/vxm/sparse/2-copy_prods_count 68.8507 (queue: 68.7632 exec: 68.7316) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.876438 (queue: 0.815955 exec: 0.716127) ms
+  - opencl/vxm/sparse/4-collect 613.571 (queue: 613.491 exec: 613.473) ms
+  - opencl/vxm/sparse/5-sort 0.089977 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 585.268 (queue: 0 exec: 0) ms
+[cl_program_builder.cpp:78] Ok: found program 'vxm' in cache
+[cl_vxm.hpp:123] Ok: temporary vi * A[,*] count 1
+[cl_sort_by_key.hpp:177] Ok: nothing to do
+[cl_program_builder.cpp:78] Ok: found program 'reduce_by_key' in cache
+[cl_alloc_linear.cpp:73] Ok: free all allocated=256 bytes
+[cl_program_builder.cpp:78] Ok: found program 'vector_eadd_fdb' in cache
+ - iter 100 feed 0 1535.92 ms
+  - cl/vector_eadd_fdb_sp2dn 504.085 (queue: 0 exec: 0) ms
+  - opencl/reduce_by_key 0.06045 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse 1031.76 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/0-init-prods-cnt 0.716242 (queue: 0.652756 exec: 0.616406) ms
+  - opencl/vxm/sparse/1-count 369.192 (queue: 369.116 exec: 369.082) ms
+  - opencl/vxm/sparse/2-copy_prods_count 62.5104 (queue: 62.4983 exec: 62.4618) ms
+  - opencl/vxm/sparse/3-init-offsets-cnt 0.709646 (queue: 0.650847 exec: 0.603788) ms
+  - opencl/vxm/sparse/4-collect 531.254 (queue: 531.221 exec: 531.178) ms
+  - opencl/vxm/sparse/5-sort 0.04536 (queue: 0 exec: 0) ms
+  - opencl/vxm/sparse/6-reduce 0.060828 (queue: 0 exec: 0) ms
+CHECK acc
+[library.cpp:98] Ok: finalize library state
+[library.cpp:101] Ok: release accelerator: OpenCL
+total(ms): 1.74879e+06
+cpu(ms): 
+gpu(ms): 1.74858e+06, 
+ref(ms): 0.335, 
+PERF: core0: scheduler: idle=506%, occupancy=1.6 (80%), simt_util=7.1 (89%)
+PERF: core0: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core0: inst_mix: alu=66%, lsu=19%, sfu=15%, fpu=1%
+PERF: core0: branches: total=19546, divergent=1419 (rate=7%)
+PERF: core0: memory: ifetch_lat=6.42, load_lat=26.23, loads=128911, stores=67647
+PERF: core0: instrs=156786, cycles=1410079, IPC=0.111
+PERF: core1: scheduler: idle=456%, occupancy=1.6 (82%), simt_util=7.1 (89%)
+PERF: core1: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core1: inst_mix: alu=66%, lsu=18%, sfu=15%, fpu=0%
+PERF: core1: branches: total=22466, divergent=1786 (rate=8%)
+PERF: core1: memory: ifetch_lat=6.22, load_lat=25.16, loads=140718, stores=74364
+PERF: core1: instrs=179851, cycles=1559592, IPC=0.115
+PERF: core2: scheduler: idle=447%, occupancy=1.6 (82%), simt_util=7.1 (89%)
+PERF: core2: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core2: inst_mix: alu=66%, lsu=18%, sfu=15%, fpu=0%
+PERF: core2: branches: total=23120, divergent=1778 (rate=8%)
+PERF: core2: memory: ifetch_lat=6.22, load_lat=24.90, loads=144101, stores=77316
+PERF: core2: instrs=183458, cycles=1592451, IPC=0.115
+PERF: core3: scheduler: idle=430%, occupancy=1.7 (83%), simt_util=7.1 (89%)
+PERF: core3: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core3: inst_mix: alu=66%, lsu=18%, sfu=15%, fpu=0%
+PERF: core3: branches: total=24555, divergent=2075 (rate=8%)
+PERF: core3: memory: ifetch_lat=6.17, load_lat=24.33, loads=150540, stores=81345
+PERF: core3: instrs=195360, cycles=1651045, IPC=0.118
+PERF: core4: scheduler: idle=557%, occupancy=1.5 (77%), simt_util=7.2 (89%)
+PERF: core4: stalls: fetch=0%, ibuf=0%, scrb=11%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core4: inst_mix: alu=66%, lsu=19%, sfu=15%, fpu=1%
+PERF: core4: branches: total=17088, divergent=1064 (rate=6%)
+PERF: core4: memory: ifetch_lat=6.61, load_lat=27.69, loads=117110, stores=59390
+PERF: core4: instrs=136662, cycles=1284440, IPC=0.106
+PERF: core5: scheduler: idle=455%, occupancy=1.6 (82%), simt_util=7.1 (89%)
+PERF: core5: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core5: inst_mix: alu=66%, lsu=18%, sfu=15%, fpu=0%
+PERF: core5: branches: total=23011, divergent=1780 (rate=8%)
+PERF: core5: memory: ifetch_lat=6.23, load_lat=25.04, loads=141391, stores=74803
+PERF: core5: instrs=181173, cycles=1562765, IPC=0.116
+PERF: core6: scheduler: idle=439%, occupancy=1.6 (82%), simt_util=7.1 (89%)
+PERF: core6: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core6: inst_mix: alu=67%, lsu=18%, sfu=15%, fpu=0%
+PERF: core6: branches: total=23529, divergent=1838 (rate=8%)
+PERF: core6: memory: ifetch_lat=6.19, load_lat=24.54, loads=143776, stores=77202
+PERF: core6: instrs=187513, cycles=1618551, IPC=0.116
+PERF: core7: scheduler: idle=396%, occupancy=1.7 (85%), simt_util=7.1 (89%)
+PERF: core7: stalls: fetch=0%, ibuf=0%, scrb=9%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core7: inst_mix: alu=67%, lsu=17%, sfu=15%, fpu=0%
+PERF: core7: branches: total=27278, divergent=2200 (rate=8%)
+PERF: core7: memory: ifetch_lat=6.03, load_lat=23.24, loads=158420, stores=85370
+PERF: core7: instrs=218261, cycles=1789162, IPC=0.122
+PERF: scheduler: idle=457%, occupancy=1.6 (82%), simt_util=7.1 (89%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=10%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=66%, lsu=18%, sfu=15%, fpu=0%
+PERF: branches: total=180593, divergent=13940 (rate=8%)
+PERF: memory: ifetch_lat=6.24, load_lat=25.04, loads=1124967, stores=597437
+PERF: instrs=1439064, cycles=1789162, IPC=0.804
+RETURN CODE: 0
